@@ -51,4 +51,4 @@ WantedBy=default.target
 
 ## 授權
 
-MIT License，Copyright (c) 2026 HHHuang。法規條文著作權歸原主管機關，本工具僅供查詢與研究輔助，裁罰判斷以最新法規與主管機關認定為準。
+MIT License，Copyright (c) 2026 HHHuang。頁首機關標誌已移除，本 repo 不含機關標誌，MIT 授權不及於任何商標。法規條文著作權歸原主管機關，本工具僅供查詢與研究輔助，裁罰判斷以最新法規與主管機關認定為準。
