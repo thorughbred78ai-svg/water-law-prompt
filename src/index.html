@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>違反水利法裁罰案例 AI Prompt 產生器</title>
+
+<style>
+:root{
+    --primary:#145da0;
+    --primary-dark:#0b3c6f;
+    --green:#287d3c;
+    --danger:#b42318;
+    --warning:#b54708;
+    --bg:#f3f6f9;
+    --card:#fff;
+    --border:#d9e1e8;
+    --text:#1f2937;
+    --muted:#667085;
+}
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.7;
+}
+
+header{
+    background:linear-gradient(135deg,#082d52,#145da0);
+    color:#fff;
+    padding:25px 18px;
+}
+
+.header-inner{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+}
+
+.header-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.header-logos{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-shrink:0;
+}
+
+.header-logos img{
+    height:52px;
+    width:auto;
+    background:#fff;
+    border-radius:8px;
+    padding:4px;
+    box-shadow:0 1px 4px rgba(0,0,0,.15);
+}
+
+header h1{
+    margin:0;
+    font-size:26px;
+}
+
+header p{
+    margin:5px 0 0;
+    opacity:.9;
+}
+
+.creator-tag{
+    margin:6px 0 0;
+    font-size:12px;
+    opacity:.75;
+    letter-spacing:.3px;
+}
+
+@media(max-width:800px){
+
+    .header-left{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+    }
+
+    .header-logos img{
+        height:40px;
+    }
+}
+
+.gpt-btn{
+    display:inline-block;
+    color:#fff;
+    background:#10a37f;
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:8px;
+    font-weight:bold;
+    white-space:nowrap;
+}
+
+.gpt-btn:hover{
+    background:#0e8f70;
+}
+
+.container{
+    max-width:1200px;
+    margin:22px auto;
+    padding:0 15px;
+}
+
+/* ===== 個資警告 ===== */
+
+.privacy-alert{
+    background:#fff0f0;
+    border:2px solid #d92d20;
+    border-radius:10px;
+    padding:16px 18px;
+    margin-bottom:18px;
+    color:#7a271a;
+}
+
+.privacy-alert strong{
+    font-size:18px;
+}
+
+.privacy-alert ul{
+    margin:8px 0 0 20px;
+}
+
+/* ===== Tabs ===== */
+
+.tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px;
+    background:#e7edf3;
+    padding:7px;
+    border-radius:12px 12px 0 0;
+}
+
+.tab{
+    border:0;
+    background:#dce5ed;
+    color:#344054;
+    padding:11px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:14px;
+}
+
+.tab:hover{
+    background:#cbd8e3;
+}
+
+.tab.active{
+    background:var(--primary);
+    color:#fff;
+}
+
+.panel{
+    display:none;
+    background:#fff;
+    border:1px solid var(--border);
+    border-top:0;
+    padding:24px;
+    border-radius:0 0 12px 12px;
+    box-shadow:0 3px 12px rgba(0,0,0,.05);
+}
+
+.panel.active{
+    display:block;
+}
+
+h2{
+    color:var(--primary-dark);
+    margin-top:0;
+    border-bottom:2px solid #e7eef5;
+    padding-bottom:9px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+label{
+    display:block;
+    font-weight:bold;
+    margin:13px 0 5px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    border:1px solid #cbd5e1;
+    border-radius:7px;
+    padding:10px 12px;
+    font-size:15px;
+    font-family:inherit;
+    background:#fff;
+}
+
+textarea{
+    min-height:120px;
+    resize:vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline:2px solid rgba(20,93,160,.2);
+    border-color:var(--primary);
+}
+
+.checkbox-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+.checkbox-item{
+    border:1px solid var(--border);
+    background:#f8fafc;
+    padding:10px;
+    border-radius:7px;
+}
+
+.checkbox-item label{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    margin:0;
+    font-weight:normal;
+}
+
+.checkbox-item input{
+    width:auto;
+}
+
+.notice{
+    padding:13px 15px;
+    border-radius:7px;
+    margin:12px 0;
+    border-left:4px solid var(--primary);
+    background:#eff8ff;
+}
+
+.warning{
+    border-left-color:var(--warning);
+    background:#fff8ed;
+}
+
+.danger{
+    border-left-color:var(--danger);
+    background:#fff4f2;
+}
+
+.demo{
+    border-left-color:var(--green);
+    background:#effaf1;
+}
+
+.buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin:15px 0;
+}
+
+button.action{
+    border:0;
+    border-radius:8px;
+    padding:11px 17px;
+    font-weight:bold;
+    cursor:pointer;
+    font-size:14px;
+}
+
+button.action:active{
+    transform:translateY(1px);
+}
+
+.primary{
+    background:var(--primary);
+    color:#fff;
+}
+
+.green{
+    background:var(--green);
+    color:#fff;
+}
+
+.gray{
+    background:#667085;
+    color:#fff;
+}
+
+.red{
+    background:var(--danger);
+    color:#fff;
+}
+
+.primary:hover{
+    background:var(--primary-dark);
+}
+
+.green:hover{
+    background:#216631;
+}
+
+#promptOutput{
+    min-height:650px;
+    background:#111827;
+    color:#e5e7eb;
+    font-family:Consolas,Monaco,monospace;
+    line-height:1.55;
+}
+
+#gptResultInput{
+    min-height:420px;
+    font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;
+}
+
+.mode-hint{
+    font-size:13px;
+    color:var(--muted);
+    margin:4px 0 0;
+}
+
+.footer{
+    max-width:1200px;
+    margin:20px auto 40px;
+    padding:0 15px;
+    color:var(--muted);
+    font-size:13px;
+}
+
+.status{
+    display:none;
+    padding:10px 14px;
+    border-radius:7px;
+    margin-top:10px;
+    background:#ecfdf3;
+    color:#027a48;
+    border:1px solid #abefc6;
+}
+
+.status.show{
+    display:block;
+}
+
+@media(max-width:800px){
+
+    .header-inner{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .grid,
+    .row,
+    .checkbox-grid{
+        grid-template-columns:1fr;
+    }
+
+    .tabs{
+        overflow-x:auto;
+        flex-wrap:nowrap;
+    }
+
+    .tab{
+        white-space:nowrap;
+    }
+
+    header h1{
+        font-size:21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+
+<div class="header-left">
+
+<div class="header-logos">
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="桃園市政府 Logo" loading="lazy">
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="桃園市政府水務局 Logo" loading="lazy">
+</div>
+
+<div>
+    <h1>違反水利法裁罰案例 AI Prompt 產生器</h1>
+    <p>依《經濟部辦理違反水利法案件裁罰要點》進行案例比對與裁罰一致性研究</p>
+    <p class="creator-tag">創建者：HHHuang</p>
+</div>
+
+</div>
+
+<a
+    class="gpt-btn"
+    href="https://chatgpt.com/"
+    target="_blank"
+    rel="noopener noreferrer">
+    開啟 GPT 網頁 ↗
+</a>
+
+</div>
+</header>
+
+
+<div class="container">
+
+<!-- ===== 個資警告 ===== -->
+
+<div class="privacy-alert">
+    <strong>⚠️ 重要：請勿輸入個人資料</strong>
+
+    <ul>
+        <li>請勿輸入姓名、身分證字號、電話、手機、地址、電子郵件等個資。</li>
+        <li>請勿輸入銀行帳號、財產資料、醫療資料或其他敏感個人資料。</li>
+        <li>案件名稱、地號等資料如可能識別特定自然人，建議使用「○○段○○地號」等去識別化方式。</li>
+        <li>行為人可填「行為人A」、「某公司」等代稱。</li>
+        <li>現場照片、附件及文件如含個資，請先去識別化後再提供給 AI。</li>
+    </ul>
+</div>
+
+
+<div class="notice demo">
+    <strong>預設示範案例：</strong>
+    桃園市大溪區大漢溪河川區域違規建造房屋案例。
+    建造面積約653.48平方公尺，涉及水利法第78條第4款。
+    本示範資料係作為系統操作示例；正式案件請先去識別化。
+</div>
+
+
+<!-- ================= TAB ================= -->
+
+<div class="tabs">
+
+<button type="button" class="tab active" data-tab="basic">
+案件基本資料
+</button>
+
+<button type="button" class="tab" data-tab="law">
+違反法規資料
+</button>
+
+<button type="button" class="tab" data-tab="scale">
+違規規模與結果
+</button>
+
+<button type="button" class="tab" data-tab="responsibility">
+責任與裁罰情狀
+</button>
+
+<button type="button" class="tab" data-tab="evidence">
+補充事實與證據
+</button>
+
+<button type="button" class="tab" data-tab="search">
+AI 網路搜尋設定
+</button>
+
+<button type="button" class="tab" data-tab="prompt">
+產製 Prompt
+</button>
+
+<button type="button" class="tab" data-tab="export">
+匯出報告
+</button>
+
+</div>
+
+
+<!-- ================= TAB 1 ================= -->
+
+<section id="basic" class="panel active">
+
+<h2>一、案件基本資料</h2>
+
+<div class="grid">
+
+<div>
+
+<label>案件名稱／案件編號（請勿填個資）</label>
+
+<input
+    id="caseName"
+    value="桃園市大溪區大漢溪河川區域違規建造房屋案例">
+
+<label>違規發現日期</label>
+
+<input
+    id="discoveryDate"
+    value="2017-01-16"
+    type="date">
+
+<label>行為發生地點（請去識別化）</label>
+
+<input
+    id="location"
+    value="桃園市大溪區○○段○○小段○○地號">
+
+</div>
+
+<div>
+
+<label>河川／排水／水庫等管理區域</label>
+
+<input
+    id="waterArea"
+    value="大漢溪河川區域">
+
+<label>行為人身分</label>
+
+<select id="actorType">
+<option>自然人（請勿輸入姓名）</option>
+<option>法人／公司（請勿輸入個人資料）</option>
+<option>非法人團體</option>
+<option>政府機關</option>
+<option>其他組織</option>
+<option>目前尚待確認</option>
+</select>
+
+<label>是否屬組織成員執行職務行為</label>
+
+<select id="organizationAct">
+<option>不明</option>
+<option>是</option>
+<option>否</option>
+</select>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= TAB 2 ================= -->
+
+<section id="law" class="panel">
+
+<h2>二、違反法規資料</h2>
+
+<label>疑似違反水利法條文</label>
+
+<input
+    id="lawArticle"
+    value="水利法第78條第4款">
+
+<label>違規態樣</label>
+
+<textarea id="violationType">於公告大漢溪河川區域範圍內違規建造房屋，未經許可於河川區域內施設建造物。</textarea>
+
+<label>可能適用之裁罰條文</label>
+
+<input
+    id="penaltyArticle"
+    value="請由 AI 搜尋目前有效法規確認">
+
+<label>其他可能涉及法規</label>
+
+<textarea
+    id="otherLaw"
+    placeholder="例如行政罰法、河川管理相關規定等。請勿輸入個人資料。"></textarea>
+
+<label>是否可能涉及刑事責任</label>
+
+<select id="criminal">
+<option>尚待確認</option>
+<option>否</option>
+<option>可能涉及</option>
+<option>已移送司法機關</option>
+</select>
+
+</section>
+
+
+<!-- ================= TAB 3 ================= -->
+
+<section id="scale" class="panel">
+
+<h2>三、違規規模與結果</h2>
+
+<div class="row">
+
+<div>
+
+<label>違規面積</label>
+
+<input
+    id="area"
+    value="653.48 平方公尺">
+
+</div>
+
+<div>
+
+<label>違規體積</label>
+
+<input
+    id="volume"
+    value="未提供">
+
+</div>
+
+</div>
+
+
+<div class="row">
+
+<div>
+
+<label>建築物／構造物規模</label>
+
+<input
+    id="structureSize"
+    value="違規建造房屋，建造面積約653.48平方公尺">
+
+</div>
+
+<div>
+
+<label>其他量化資料</label>
+
+<input
+    id="quantity"
+    value="未提供">
+
+</div>
+
+</div>
+
+
+<label>是否影響水利設施安全</label>
+
+<select id="safetyImpact">
+<option>尚待確認</option>
+<option>無</option>
+<option>有</option>
+<option>可能有</option>
+</select>
+
+
+<label>是否造成他人損害</label>
+
+<select id="damage">
+<option>尚待確認</option>
+<option>無</option>
+<option>有財產損害</option>
+<option>有人員傷亡</option>
+<option>致生災害</option>
+</select>
+
+
+<label>是否取得其他目的事業主管機關同意</label>
+
+<select id="permitOther">
+<option>尚待確認</option>
+<option>是</option>
+<option>否</option>
+<option>部分取得</option>
+</select>
+
+</section>
+
+
+<!-- ================= TAB 4 ================= -->
+
+<section id="responsibility" class="panel">
+
+<h2>四、責任與裁罰情狀</h2>
+
+<div class="grid">
+
+<div>
+
+<label>是否首度查獲</label>
+
+<select id="firstOffense">
+<option>尚待確認</option>
+<option>是</option>
+<option>否</option>
+</select>
+
+
+<label>是否屬五年內再次違反水利法</label>
+
+<select id="repeatOffense">
+<option>尚待確認</option>
+<option>是</option>
+<option>否</option>
+</select>
+
+
+<label>故意／過失</label>
+
+<select id="intent">
+<option>尚待確認</option>
+<option>故意</option>
+<option>過失</option>
+<option>無法確認</option>
+</select>
+
+</div>
+
+
+<div>
+
+<label>是否共同違法</label>
+
+<select id="joint">
+<option>否</option>
+<option>是，二以上自然人</option>
+<option>是，不同組織</option>
+<option>組織與自然人共同</option>
+<option>不明</option>
+</select>
+
+
+<label>是否有不法利益</label>
+
+<input
+    id="benefit"
+    value="未提供">
+
+
+<label>是否已回復原狀／拆除／清除</label>
+
+<select id="restoration">
+<option>尚待確認</option>
+<option>已完成</option>
+<option>部分完成</option>
+<option>尚未完成</option>
+<option>不適用</option>
+</select>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= TAB 5 ================= -->
+
+<section id="evidence" class="panel">
+
+<h2>五、補充事實與證據</h2>
+
+<div class="notice warning">
+
+<strong>個資提醒：</strong>
+請只輸入去識別化後的客觀事實。
+不要貼入含有姓名、電話、地址、身分證字號等資料的原始文件。
+
+</div>
+
+
+<label>現場調查紀錄／照片／測量資料摘要</label>
+
+<textarea id="evidence">經濟部官方公開案例資料記載：
+桃園市大溪區○○段○○小段土地位於公告大漢溪河川區域範圍內，經勘查發現違規建造房屋，建造面積約653.48平方公尺。
+原處分機關認定涉及水利法第78條第4款，曾處以300萬元罰鍰。
+其後經訴願決定撤銷原處分並要求重新處理，涉及各違規行為人之責任及裁罰應分別認定等問題。
+
+以上僅作為系統示範，正式案件應以原始官方資料查證。</textarea>
+
+
+<label>行為人陳述或抗辯</label>
+
+<textarea
+    id="defense"
+    placeholder="請輸入去識別化後的抗辯內容，例如：
+主張不知道土地位於河川區域；
+主張原有建物早已存在；
+主張已取得其他機關許可等。"></textarea>
+
+
+<label>承辦人希望 AI 特別比較的因素</label>
+
+<textarea
+    id="focus">請特別比較桃園地區、大漢溪或其他河川區域內未經許可建造物案件；並比較違規面積相近、同一法條及首度查獲情形下的實際裁罰金額。</textarea>
+
+</section>
+
+
+<!-- ================= TAB 6 ================= -->
+
+<section id="search" class="panel">
+
+<h2>六、AI 網路搜尋設定</h2>
+
+<div class="checkbox-grid">
+
+<div class="checkbox-item">
+<label>
+<input type="checkbox" id="officialOnly" checked>
+優先政府官方網站
+</label>
+</div>
+
+
+<div class="checkbox-item">
+<label>
+<input type="checkbox" id="searchPenalty" checked>
+搜尋行政裁罰／處分書
+</label>
+</div>
+
+
+<div class="checkbox-item">
+<label>
+<input type="checkbox" id="searchJudgment" checked>
+搜尋法院裁判
+</label>
+</div>
+
+
+<div class="checkbox-item">
+<label>
+<input type="checkbox" id="searchGazette" checked>
+搜尋政府公報
+</label>
+</div>
+
+
+<div class="checkbox-item">
+<label>
+<input type="checkbox" id="searchWra" checked>
+搜尋水利署／河川分署
+</label>
+</div>
+
+
+<div class="checkbox-item">
+<label>
+<input type="checkbox" id="searchSimilar" checked>
+強制找相似案件
+</label>
+</div>
+
+</div>
+
+
+<label>希望搜尋的相似案例數量</label>
+
+<select id="caseCount">
+<option value="5">至少5件</option>
+<option value="10" selected>至少10件</option>
+<option value="15">至少15件</option>
+<option value="20">至少20件</option>
+</select>
+
+
+<div class="notice danger">
+
+<strong>AI 防止虛構資料規則</strong>
+
+<p>
+找不到的案件不得自行創造。
+</p>
+
+<p>
+無法確認的案件名稱、案號、處分日期、處分機關、
+罰鍰金額或網址，必須標示「未查得」或「無法確認」。
+</p>
+
+<p>
+每一個實際裁罰案例均應提供可直接開啟的原始來源網址。
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ================= TAB 7 ================= -->
+
+<section id="prompt" class="panel">
+
+<h2>七、產製 Prompt</h2>
+
+<div class="notice warning">
+
+<strong>產製前再次確認：</strong>
+
+請確認輸入內容沒有包含姓名、身分證字號、電話、
+地址、電子郵件、銀行帳號或其他個人資料。
+
+</div>
+
+
+<label>Prompt 版本</label>
+
+<select id="promptMode">
+<option value="full" selected>完整分析版（15段完整分析，適合正式研究與存檔）</option>
+<option value="compact">精簡版（僅列關鍵結論與必要依據，適合快速參考）</option>
+<option value="report">向長官報告版（結論先行、條列易讀，適合口頭或書面簡報）</option>
+</select>
+
+<p class="mode-hint">
+三種版本皆保留「禁止捏造」與「個資保護」強制規則，差異僅在於輸出的詳細程度與呈現方式。
+</p>
+
+
+<div class="buttons">
+
+<button
+    type="button"
+    id="generateBtn"
+    class="action primary">
+    產生 GPT 研究 Prompt
+</button>
+
+
+<button
+    type="button"
+    id="copyBtn"
+    class="action green">
+    複製 Prompt
+</button>
+
+
+<button
+    type="button"
+    id="downloadBtn"
+    class="action gray">
+    下載 TXT
+</button>
+
+
+<button
+    type="button"
+    id="clearBtn"
+    class="action red">
+    清除全部
+</button>
+
+</div>
+
+
+<div
+    id="status"
+    class="status">
+    Prompt 已產生，可以複製後貼到 GPT。
+</div>
+
+
+<label>GPT 研究 Prompt</label>
+
+<textarea
+    id="promptOutput"
+    placeholder="請按「產生 GPT 研究 Prompt」。"></textarea>
+
+
+<div class="notice">
+
+<strong>建議流程：</strong>
+
+選擇 Prompt 版本 →
+產生 Prompt →
+複製 Prompt →
+開啟 GPT →
+貼上 Prompt →
+要求 GPT 使用網路搜尋 →
+逐筆點開官方來源查證 →
+將 GPT 完整回覆貼到「匯出報告」頁籤 →
+匯出 Word 或 PDF。
+
+</div>
+
+</section>
+
+
+<!-- ================= TAB 8 ================= -->
+
+<section id="export" class="panel">
+
+<h2>八、貼上 GPT 研究結果並匯出報告</h2>
+
+<div class="notice warning">
+
+<strong>使用方式：</strong>
+
+請在 GPT 完成研究後，將其完整回覆內容複製，貼於下方文字框，
+再選擇「匯出 Word」或「匯出 PDF」。匯出前請再次確認內容未包含個人資料。
+
+</div>
+
+
+<label>報告標題（預設帶入案件名稱，可自行修改）</label>
+
+<input
+    id="exportTitle"
+    placeholder="例：桃園市大溪區大漢溪河川區域違規建造房屋案例研究報告">
+
+
+<label>GPT 研究結果內容（請完整貼上）</label>
+
+<textarea
+    id="gptResultInput"
+    placeholder="請將 GPT 的完整回覆內容貼於此處..."></textarea>
+
+
+<div class="buttons">
+
+<button
+    type="button"
+    id="exportWordBtn"
+    class="action primary">
+    匯出 Word（.doc）
+</button>
+
+<button
+    type="button"
+    id="exportPdfBtn"
+    class="action green">
+    匯出 PDF（開啟列印視窗）
+</button>
+
+<button
+    type="button"
+    id="clearExportBtn"
+    class="action gray">
+    清除本頁內容
+</button>
+
+</div>
+
+
+<div
+    id="exportStatus"
+    class="status">
+</div>
+
+
+<div class="notice">
+
+<strong>提示：</strong>
+
+「匯出 PDF」會開啟新視窗並自動叫出瀏覽器列印功能，
+請在列印目的地（Destination）選擇「另存為 PDF」。
+如未跳出視窗，請確認瀏覽器未阻擋此網站的彈出視窗。
+<br><br>
+「匯出 Word」會下載 .doc 檔，可直接以 Microsoft Word 開啟並繼續編輯排版；
+本功能未使用任何外部套件或連線第三方伺服器，內容僅在您的瀏覽器本機產生。
+
+</div>
+
+
+<div class="notice danger">
+
+<strong>再次提醒：</strong>
+
+匯出前請確認 GPT 回覆內容未包含姓名、身分證字號、電話、
+地址、電子郵件、銀行帳號或其他個人資料，如有請先手動移除或去識別化。
+
+</div>
+
+</section>
+
+</div>
+
+
+<div class="footer">
+
+<strong>使用注意：</strong>
+
+本工具係行政裁罰研究及案例一致性分析輔助工具，
+不取代主管機關依法調查、證據認定、法規適用及最終行政裁量。
+
+<br><br>
+
+<strong>個資保護：</strong>
+
+本工具不應輸入個人資料。
+如案件文件包含個資，請於使用前先行去識別化。
+
+</div>
+
+<script>
+/* =========================================================
+   違反水利法裁罰案例 AI Prompt
+   穩定版 JavaScript
+   ========================================================= */
+
+
+/* ---------- 取得欄位值 ---------- */
+
+function getValue(id) {
+    var el = document.getElementById(id);
+
+    if (!el) {
+        return "未提供";
+    }
+
+    var value = el.value;
+
+    if (value === null || value === undefined) {
+        return "未提供";
+    }
+
+    value = String(value).trim();
+
+    return value === "" ? "未提供" : value;
+}
+
+
+/* ---------- 取得 Checkbox ---------- */
+
+function getChecked(id) {
+    var el = document.getElementById(id);
+
+    if (!el) {
+        return false;
+    }
+
+    return el.checked === true;
+}
+
+
+/* =========================================================
+   頁籤
+   ========================================================= */
+
+function switchTab(tabId) {
+
+    var panels = document.querySelectorAll(".panel");
+    var tabs = document.querySelectorAll(".tab");
+
+    for (var i = 0; i < panels.length; i++) {
+        panels[i].classList.remove("active");
+    }
+
+    for (var j = 0; j < tabs.length; j++) {
+        tabs[j].classList.remove("active");
+    }
+
+    var targetPanel = document.getElementById(tabId);
+
+    var targetTab =
+        document.querySelector(
+            '.tab[data-tab="' + tabId + '"]'
+        );
+
+    if (targetPanel) {
+        targetPanel.classList.add("active");
+    }
+
+    if (targetTab) {
+        targetTab.classList.add("active");
+    }
+
+    /* ---------- 切換至匯出報告頁籤時，自動帶入報告標題 ---------- */
+
+    if (tabId === "export") {
+
+        var exportTitleEl =
+            document.getElementById("exportTitle");
+
+        if (exportTitleEl && exportTitleEl.value.trim() === "") {
+
+            var caseNameVal = getValue("caseName");
+
+            exportTitleEl.value =
+                (caseNameVal === "未提供")
+                    ? "違反水利法裁罰案例研究報告"
+                    : caseNameVal + "研究報告";
+        }
+    }
+}
+
+
+/* =========================================================
+   精簡版 Prompt
+   ========================================================= */
+
+function buildCompactPrompt(sourceList, caseCount) {
+
+    return `你是一名協助政府機關進行「違反水利法案件裁罰研究」的法律研究 AI。
+本次任務為【精簡版】，請聚焦於關鍵結論與必要依據，避免冗長分析。
+
+━━━━━━━━━━━━━━━━━━━━
+【禁止捏造（最高優先）】
+━━━━━━━━━━━━━━━━━━━━
+
+1. 必須實際使用網路搜尋功能查證，不得憑印象作答。
+2. 不得捏造任何案件、事實、裁罰金額、日期、處分機關、案號或網址。
+3. 每一實際裁罰案例均須提供可直接開啟的原始來源網址；
+   查無資料請標示「未查得」或「無法確認」，不得自行猜測。
+4. 不得把推測寫成已確認事實。
+
+━━━━━━━━━━━━━━━━━━━━
+【個人資料保護】
+━━━━━━━━━━━━━━━━━━━━
+
+輸入資料如包含姓名、身分證字號、電話、手機、住址、
+電子郵件、銀行帳號或其他可識別自然人之資料：
+
+1. 不要重複輸出、不要建立個人資料檔案、不要搜尋該自然人身分。
+2. 以「行為人A」等代稱處理。
+3. 最終報告不得揭露不必要的個人資料。
+
+━━━━━━━━━━━━━━━━━━━━
+【本案基本資料】
+━━━━━━━━━━━━━━━━━━━━
+
+案件名稱：${getValue("caseName")}
+違規發現日期：${getValue("discoveryDate")}
+地點：${getValue("location")}
+河川／排水／水庫管理區域：${getValue("waterArea")}
+行為人身分：${getValue("actorType")}
+疑似違反條文：${getValue("lawArticle")}
+違規態樣：${getValue("violationType")}
+可能適用裁罰條文：${getValue("penaltyArticle")}
+違規面積／體積／構造物規模：${getValue("area")}／${getValue("volume")}／${getValue("structureSize")}
+首度查獲／五年內再犯：${getValue("firstOffense")}／${getValue("repeatOffense")}
+故意／過失：${getValue("intent")}
+回復原狀情形：${getValue("restoration")}
+特別比較要求：${getValue("focus")}
+
+━━━━━━━━━━━━━━━━━━━━
+【研究要求】
+━━━━━━━━━━━━━━━━━━━━
+
+1. 確認《經濟部辦理違反水利法案件裁罰要點》目前有效版本及裁罰基準。
+
+2. 搜尋來源優先順序：
+${sourceList.join("\n")}
+
+3. 至少嘗試搜尋 ${caseCount} 件真實裁罰案例，
+   優先搜尋桃園市、大溪區、大漢溪、經濟部水利署及所屬河川分署相關案例。
+
+4. 僅列出與本案最相似的前 3～5 件案例，
+   每件僅需提供：案件名稱、處分機關、日期、法條、罰鍰金額、
+   與本案相似／不同之處、資料來源等級（A～E）、原始來源網址。
+
+━━━━━━━━━━━━━━━━━━━━
+【輸出格式（精簡版，避免長篇論述）】
+━━━━━━━━━━━━━━━━━━━━
+
+一、現行法規及裁罰基準（3～5行）
+二、最相似案例摘要（表格，最多5件）
+三、裁罰一致性簡評（3～5點）
+四、建議裁罰區間及金額
+五、尚待確認事項
+六、全部引用來源網址
+
+請於報告最後加註：
+
+「以上分析係依目前可查得之公開資料進行案例比對，
+不得取代主管機關依法調查、證據認定、法規適用及最終行政裁量。」
+
+現在開始使用網路搜尋，並依上述精簡格式輸出，避免不必要的長篇論述。
+`;
+}
+
+
+/* =========================================================
+   向長官報告版 Prompt
+   ========================================================= */
+
+function buildReportPrompt(sourceList, caseCount) {
+
+    return `你是一名協助政府機關幕僚撰寫「對長官書面／口頭簡報」的法律研究 AI。
+本次任務為【向長官報告版】。輸出對象為機關首長或主管，
+請先給結論與建議，語言精簡易懂，避免法律術語堆疊，
+並在最前面提供一頁式摘要。
+
+━━━━━━━━━━━━━━━━━━━━
+【禁止捏造（最高優先）】
+━━━━━━━━━━━━━━━━━━━━
+
+1. 必須實際使用網路搜尋功能查證，不得憑印象作答。
+2. 不得捏造任何案件、事實、裁罰金額、日期、處分機關、案號或網址；
+   查無資料請標示「未查得」或「無法確認」。
+3. 每一實際裁罰案例均須提供可直接開啟的原始來源網址。
+4. 不得把推測寫成已確認事實，不確定之處務必明確標明。
+
+━━━━━━━━━━━━━━━━━━━━
+【個人資料保護】
+━━━━━━━━━━━━━━━━━━━━
+
+輸入資料如包含姓名、身分證字號、電話、手機、住址、
+電子郵件、銀行帳號或其他可識別自然人之資料：
+
+1. 不要重複輸出、不要建立個人資料檔案、不要搜尋該自然人身分。
+2. 以「行為人A」等代稱處理。
+3. 簡報內容不得揭露不必要的個人資料。
+
+━━━━━━━━━━━━━━━━━━━━
+【本案基本資料】
+━━━━━━━━━━━━━━━━━━━━
+
+案件名稱：${getValue("caseName")}
+違規發現日期：${getValue("discoveryDate")}
+地點：${getValue("location")}
+河川／排水／水庫管理區域：${getValue("waterArea")}
+行為人身分：${getValue("actorType")}
+疑似違反條文：${getValue("lawArticle")}
+違規態樣：${getValue("violationType")}
+違規面積／體積／構造物規模：${getValue("area")}／${getValue("volume")}／${getValue("structureSize")}
+首度查獲／五年內再犯：${getValue("firstOffense")}／${getValue("repeatOffense")}
+回復原狀情形：${getValue("restoration")}
+
+━━━━━━━━━━━━━━━━━━━━
+【研究要求】
+━━━━━━━━━━━━━━━━━━━━
+
+1. 確認《經濟部辦理違反水利法案件裁罰要點》目前有效版本及裁罰基準。
+
+2. 搜尋來源優先順序：
+${sourceList.join("\n")}
+
+3. 至少嘗試搜尋 ${caseCount} 件真實裁罰案例並完成比對。
+
+━━━━━━━━━━━━━━━━━━━━
+【輸出格式：對長官報告，結論先行】
+━━━━━━━━━━━━━━━━━━━━
+
+請嚴格依下列結構輸出：
+
+【一頁式摘要（置於最前）】
+- 本案結論（建議裁罰金額／區間）：一句話說明
+- 建議理由（3點以內）
+- 需長官裁示或知悉事項（若有）
+
+【一、案件概要】（3～5行，白話文，避免法律術語堆疊）
+
+【二、法規依據】（現行裁罰要點及適用條文，簡述即可）
+
+【三、相似案例比較】（表格，最多5件：案件、機關、日期、罰鍰、與本案差異）
+
+【四、建議裁罰金額及理由】（條列，避免長段落）
+
+【五、風險與注意事項】（例如：資料不足、需人工確認、
+是否有輿情或陳情風險等）
+
+【六、後續建議行動】（例如：待確認事項、簽核流程、預計時程）
+
+【七、附錄：全部引用來源網址】
+
+全文請盡量控制在可一次口頭報告或一頁 A4 呈現的篇幅，
+除附錄外各段落盡量使用條列而非長段落。
+
+請於報告最後加註：
+
+「以上分析係依目前可查得之公開資料進行案例比對，
+不得取代主管機關依法調查、證據認定、法規適用及最終行政裁量。」
+
+現在開始使用網路搜尋，並依上述格式輸出向長官報告版本。
+`;
+}
+
+
+/* =========================================================
+   產生 GPT Prompt
+   ========================================================= */
+
+function generatePrompt() {
+
+    var output =
+        document.getElementById("promptOutput");
+
+    if (!output) {
+
+        alert(
+            "找不到 Prompt 輸出欄位。\n\n" +
+            "請確認 HTML 中存在 id=\"promptOutput\"。"
+        );
+
+        return;
+    }
+
+
+    /* ---------- 搜尋來源 ---------- */
+
+    var sourceList = [];
+
+    if (getChecked("officialOnly")) {
+        sourceList.push("政府機關官方網站");
+    }
+
+    if (getChecked("searchPenalty")) {
+        sourceList.push("行政裁罰處分書");
+    }
+
+    if (getChecked("searchJudgment")) {
+        sourceList.push("司法院及行政法院裁判");
+    }
+
+    if (getChecked("searchGazette")) {
+        sourceList.push("政府公報");
+    }
+
+    if (getChecked("searchWra")) {
+        sourceList.push(
+            "經濟部水利署及所屬河川分署"
+        );
+    }
+
+    if (getChecked("searchSimilar")) {
+        sourceList.push(
+            "與本案高度相似的實際行政裁罰案例"
+        );
+    }
+
+    if (sourceList.length === 0) {
+        sourceList.push("政府官方網站及公開司法資料");
+    }
+
+
+    var caseCount = getValue("caseCount");
+
+
+    /* =====================================================
+       依選擇的版本建立 Prompt
+       ===================================================== */
+
+    var mode = getValue("promptMode");
+    var prompt = "";
+
+    if (mode === "compact") {
+
+        prompt = buildCompactPrompt(sourceList, caseCount);
+
+    } else if (mode === "report") {
+
+        prompt = buildReportPrompt(sourceList, caseCount);
+
+    } else {
+
+    prompt =
+`你是一名協助政府機關進行
+「違反水利法案件裁罰一致性分析」
+的法律研究 AI。
+
+━━━━━━━━━━━━━━━━━━━━
+【最高優先原則：禁止捏造】
+━━━━━━━━━━━━━━━━━━━━
+
+1. 必須實際使用網路搜尋功能。
+
+2. 不得捏造任何案件、事實、裁罰金額、
+   日期、處分機關、案號或網址。
+
+3. 每一個實際裁罰案例都必須提供
+   可直接開啟的原始來源網址。
+
+4. 找不到的資料必須標示：
+   「未查得」或「無法確認」。
+
+5. 不得為了湊足案例數量而虛構案例。
+
+6. 不得把推測寫成已確認事實。
+
+7. 不得產生不存在的網址。
+
+8. 如果搜尋結果只有新聞或二手資料，
+   必須明確標示資料來源層級，
+   不得把二手資料當成正式裁罰書。
+
+━━━━━━━━━━━━━━━━━━━━
+【個人資料保護：非常重要】
+━━━━━━━━━━━━━━━━━━━━
+
+本研究不得處理或揭露個人資料。
+
+使用者輸入資料如包含：
+
+- 姓名
+- 身分證字號
+- 電話
+- 手機
+- 住址
+- 電子郵件
+- 銀行帳號
+- 財產資料
+- 其他可以直接識別自然人的資料
+
+請：
+
+1. 不要重複輸出。
+2. 不要搜尋該自然人的身分。
+3. 不要建立個人資料檔案。
+4. 以「行為人A」、「行為人B」等代稱。
+5. 僅針對違規行為、法規、處分、
+   裁罰金額及公開案例進行研究。
+6. 最終報告不得重新揭露不必要的個人資料。
+
+━━━━━━━━━━━━━━━━━━━━
+【一、確認目前有效法規】
+━━━━━━━━━━━━━━━━━━━━
+
+首先使用網路搜尋確認：
+
+「經濟部辦理違反水利法案件裁罰要點」
+
+搜尋優先順序：
+
+${sourceList.join("\n")}
+
+請確認：
+
+- 最新修正日期
+- 生效日期
+- 法規全文
+- 裁罰基準
+- 裁罰附表
+- 裁罰計算方式
+- 違規態樣
+- 水利法相關條文
+- 行政罰法相關規定
+
+如果歷史案件適用的法規版本
+與目前版本不同，必須明確區分。
+
+━━━━━━━━━━━━━━━━━━━━
+【二、本案基本資料】
+━━━━━━━━━━━━━━━━━━━━
+
+案件名稱：
+${getValue("caseName")}
+
+違規發現日期：
+${getValue("discoveryDate")}
+
+地點：
+${getValue("location")}
+
+河川／排水／水庫管理區域：
+${getValue("waterArea")}
+
+行為人身分：
+${getValue("actorType")}
+
+是否屬組織成員執行職務：
+${getValue("organizationAct")}
+
+━━━━━━━━━━━━━━━━━━━━
+【三、違反法規資料】
+━━━━━━━━━━━━━━━━━━━━
+
+疑似違反水利法條文：
+${getValue("lawArticle")}
+
+違規態樣：
+${getValue("violationType")}
+
+可能適用裁罰條文：
+${getValue("penaltyArticle")}
+
+其他可能涉及法規：
+${getValue("otherLaw")}
+
+刑事責任：
+${getValue("criminal")}
+
+━━━━━━━━━━━━━━━━━━━━
+【四、違規規模與結果】
+━━━━━━━━━━━━━━━━━━━━
+
+違規面積：
+${getValue("area")}
+
+違規體積：
+${getValue("volume")}
+
+構造物規模：
+${getValue("structureSize")}
+
+其他量化資料：
+${getValue("quantity")}
+
+水利設施安全影響：
+${getValue("safetyImpact")}
+
+他人損害：
+${getValue("damage")}
+
+其他主管機關許可：
+${getValue("permitOther")}
+
+━━━━━━━━━━━━━━━━━━━━
+【五、責任與裁罰情狀】
+━━━━━━━━━━━━━━━━━━━━
+
+首度查獲：
+${getValue("firstOffense")}
+
+五年內再次違反水利法：
+${getValue("repeatOffense")}
+
+故意／過失：
+${getValue("intent")}
+
+共同違法：
+${getValue("joint")}
+
+不法利益：
+${getValue("benefit")}
+
+回復原狀：
+${getValue("restoration")}
+
+━━━━━━━━━━━━━━━━━━━━
+【六、補充事實與證據】
+━━━━━━━━━━━━━━━━━━━━
+
+現場調查及證據：
+${getValue("evidence")}
+
+行為人抗辯：
+${getValue("defense")}
+
+特別比較要求：
+${getValue("focus")}
+
+━━━━━━━━━━━━━━━━━━━━
+【七、搜尋真實裁罰案例】
+━━━━━━━━━━━━━━━━━━━━
+
+至少嘗試搜尋 ${caseCount} 件真實案例。
+
+優先搜尋：
+
+- 桃園市
+- 大溪區
+- 大漢溪
+- 桃園市政府
+- 經濟部
+- 經濟部水利署
+- 所屬河川分署
+- 行政法院
+- 政府公報
+
+案例相似度：
+
+第一級：
+同一條文＋相同違規態樣＋相近規模。
+
+第二級：
+同一條文＋高度相似違規態樣。
+
+第三級：
+不同條文但裁罰考量因素高度相似。
+
+━━━━━━━━━━━━━━━━━━━━
+【八、案例真實性】
+━━━━━━━━━━━━━━━━━━━━
+
+優先等級：
+
+A級：政府正式處分書或政府官方資料。
+
+B級：行政法院／法院正式裁判。
+
+C級：政府公報或官方公告。
+
+D級：可信新聞或法律資料庫。
+
+E級：論壇、社群、部落格。
+
+裁罰金額比較主要以 A～C 級資料為依據。
+
+若只有 D 或 E 級資料，
+必須明確標示，不得視為已確認的正式裁罰資料。
+
+━━━━━━━━━━━━━━━━━━━━
+【九、每件案例必須提供】
+━━━━━━━━━━━━━━━━━━━━
+
+請盡可能提供：
+
+1. 案件名稱
+2. 處分機關
+3. 案號
+4. 處分日期
+5. 違反條文
+6. 違規事實
+7. 面積／體積／數量
+8. 首犯／累犯
+9. 損害結果
+10. 水利設施安全影響
+11. 回復原狀狀況
+12. 罰鍰金額
+13. 其他處分
+14. 資料來源等級
+15. 原始來源網址
+16. 與本案相似之處
+17. 與本案不同之處
+
+無法確認的欄位：
+
+「未查得」
+
+不得自行補寫。
+
+━━━━━━━━━━━━━━━━━━━━
+【十、案例比較表】
+━━━━━━━━━━━━━━━━━━━━
+
+請製作：
+
+| 相似度 | 案件 | 處分機關 | 日期 | 法條 | 違規事實 | 規模 | 首犯/累犯 | 損害 | 回復原狀 | 罰鍰 | 來源等級 | 原始網址 |
+|---|---|---|---|---|---|---|---|---|---|---:|---|---|
+
+━━━━━━━━━━━━━━━━━━━━
+【十一、裁罰基準分析】
+━━━━━━━━━━━━━━━━━━━━
+
+確認目前有效裁罰基準後：
+
+1. 說明適用哪一項裁罰基準。
+2. 說明計算方式。
+3. 將本案逐項套入。
+4. 說明增加裁罰因素。
+5. 說明減輕裁罰因素。
+6. 如果涉及倍數，逐步列式。
+7. 如果資料不足，不得自行假設。
+
+━━━━━━━━━━━━━━━━━━━━
+【十二、裁罰一致性分析】
+━━━━━━━━━━━━━━━━━━━━
+
+請分析：
+
+1. 哪些案例最接近本案？
+2. 相似案件實際罰鍰是多少？
+3. 為什麼相似案件金額不同？
+4. 是否存在裁罰差異？
+5. 是否有客觀事實可以解釋差異？
+6. 哪些因素支持提高？
+7. 哪些因素支持降低？
+8. 尚需要哪些證據？
+
+━━━━━━━━━━━━━━━━━━━━
+【十三、提出裁罰建議】
+━━━━━━━━━━━━━━━━━━━━
+
+最後才提出：
+
+A. 建議裁罰區間
+
+B. 建議裁罰金額
+
+C. 最接近本案的3件真實案例
+
+D. 最支持建議金額的案例
+
+E. 提高裁罰金額因素
+
+F. 降低裁罰金額因素
+
+G. 尚待補強證據
+
+H. 回復原狀／拆除／清除建議
+
+I. 是否涉及刑事移送
+
+J. 裁量理由
+
+━━━━━━━━━━━━━━━━━━━━
+【十四、網址引用要求】
+━━━━━━━━━━━━━━━━━━━━
+
+每一個重要法律結論及實際案例均應提供來源。
+
+至少包括：
+
+- 現行裁罰要點
+- 水利法
+- 裁罰基準
+- 行政處分
+- 法院裁判
+- 政府公報
+- 實際裁罰案例
+
+每一筆均提供可直接開啟的網址。
+
+不得虛構網址。
+
+如果原始網址無法取得，
+請明確寫：
+
+「原始網址未查得」
+
+不得自行猜測網址。
+
+━━━━━━━━━━━━━━━━━━━━
+【十五、最終輸出格式】
+━━━━━━━━━━━━━━━━━━━━
+
+一、目前有效法規
+
+二、本案法律問題
+
+三、適用裁罰基準
+
+四、真實案例搜尋結果
+
+五、案例比較表
+
+六、案例與本案差異
+
+七、裁罰一致性分析
+
+八、建議裁罰區間
+
+九、建議裁罰金額及理由
+
+十、回復原狀／拆除／清除建議
+
+十一、尚待調查事項
+
+十二、全部引用來源及網址
+
+最後加註：
+
+「以上分析係依目前可查得之公開資料進行案例比對，
+不得取代主管機關依法調查、證據認定、法規適用及最終行政裁量。」
+
+━━━━━━━━━━━━━━━━━━━━
+【開始執行】
+━━━━━━━━━━━━━━━━━━━━
+
+現在開始使用網路搜尋。
+
+第一步：
+確認目前有效的
+《經濟部辦理違反水利法案件裁罰要點》。
+
+第二步：
+確認本案法律適用。
+
+第三步：
+搜尋桃園及全國真實裁罰案例。
+
+第四步：
+逐一驗證每一個案例的原始來源。
+
+第五步：
+進行裁罰一致性分析。
+
+第六步：
+最後才提出裁罰建議。
+
+再次提醒：
+
+【不得捏造案例】
+【不得捏造裁罰金額】
+【不得捏造網址】
+【不得輸出個人資料】
+
+現在開始研究。
+`;
+
+    }
+
+
+    /* ---------- 寫入 Prompt ---------- */
+
+    output.value = prompt;
+
+
+    /* ---------- 成功狀態 ---------- */
+
+    var status =
+        document.getElementById("status");
+
+    if (status) {
+
+        var modeLabel = "完整分析版";
+
+        if (mode === "compact") {
+            modeLabel = "精簡版";
+        } else if (mode === "report") {
+            modeLabel = "向長官報告版";
+        }
+
+        status.classList.add("show");
+
+        status.textContent =
+            "✓ 【" + modeLabel + "】GPT 研究 Prompt 已成功產生。請按「複製 Prompt」後貼到 GPT。";
+    }
+
+
+    /* ---------- 切換頁籤 ---------- */
+
+    switchTab("prompt");
+
+
+    /* ---------- 游標移至輸出區 ---------- */
+
+    setTimeout(function() {
+
+        output.focus();
+
+        output.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 100);
+}
+
+
+/* =========================================================
+   複製 Prompt
+   ========================================================= */
+
+function copyPrompt() {
+
+    var output =
+        document.getElementById("promptOutput");
+
+    if (!output) {
+        alert("找不到 Prompt 輸出欄位。");
+        return;
+    }
+
+
+    if (output.value.trim() === "") {
+
+        generatePrompt();
+
+    }
+
+
+    if (output.value.trim() === "") {
+        return;
+    }
+
+
+    /* 現代瀏覽器 */
+
+    if (
+        navigator.clipboard &&
+        navigator.clipboard.writeText
+    ) {
+
+        navigator.clipboard.writeText(
+            output.value
+        ).then(function() {
+
+            alert(
+                "✓ Prompt 已複製。\n\n" +
+                "現在可以開啟 GPT 並貼上。"
+            );
+
+        }).catch(function() {
+
+            fallbackCopy(output);
+
+        });
+
+        return;
+    }
+
+
+    /* 舊瀏覽器 */
+
+    fallbackCopy(output);
+}
+
+
+/* =========================================================
+   備援複製
+   ========================================================= */
+
+function fallbackCopy(output) {
+
+    output.focus();
+
+    output.select();
+
+    try {
+
+        var success =
+            document.execCommand("copy");
+
+        if (success) {
+
+            alert(
+                "✓ Prompt 已複製。\n\n" +
+                "現在可以開啟 GPT 並貼上。"
+            );
+
+        } else {
+
+            alert(
+                "瀏覽器未允許自動複製。\n\n" +
+                "請手動選取 Prompt 後按 Ctrl+C。"
+            );
+
+        }
+
+    } catch (error) {
+
+        alert(
+            "無法自動複製。\n\n" +
+            "請手動選取 Prompt 後按 Ctrl+C。"
+        );
+    }
+}
+
+
+/* =========================================================
+   下載 TXT
+   ========================================================= */
+
+function downloadPrompt() {
+
+    var output =
+        document.getElementById("promptOutput");
+
+    if (!output) {
+        alert("找不到 Prompt 輸出欄位。");
+        return;
+    }
+
+
+    if (output.value.trim() === "") {
+        generatePrompt();
+    }
+
+
+    if (output.value.trim() === "") {
+        return;
+    }
+
+
+    var blob = new Blob(
+        [output.value],
+        {
+            type:
+                "text/plain;charset=utf-8"
+        }
+    );
+
+
+    var url =
+        URL.createObjectURL(blob);
+
+
+    var link =
+        document.createElement("a");
+
+
+    link.href = url;
+
+    link.download =
+        "違反水利法裁罰案例研究Prompt.txt";
+
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+
+
+    setTimeout(function() {
+        URL.revokeObjectURL(url);
+    }, 1000);
+}
+
+
+/* =========================================================
+   匯出報告：共用工具函式
+   ========================================================= */
+
+function escapeHtml(str) {
+
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function sanitizeFileName(name) {
+
+    var cleaned =
+        String(name)
+            .replace(/[\\/:*?"<>|]/g, "_")
+            .trim();
+
+    return cleaned === "" ? "研究報告" : cleaned;
+}
+
+function getExportContent() {
+
+    var titleEl = document.getElementById("exportTitle");
+    var bodyEl = document.getElementById("gptResultInput");
+
+    var title = titleEl ? titleEl.value.trim() : "";
+
+    if (title === "") {
+
+        var caseNameVal = getValue("caseName");
+
+        title =
+            (caseNameVal === "未提供")
+                ? "違反水利法裁罰案例研究報告"
+                : caseNameVal + "研究報告";
+    }
+
+    var body = bodyEl ? bodyEl.value : "";
+
+    return { title: title, body: body };
+}
+
+function showExportStatus(message) {
+
+    var status =
+        document.getElementById("exportStatus");
+
+    if (status) {
+        status.classList.add("show");
+        status.textContent = message;
+    }
+}
+
+function buildExportBodyHtml() {
+
+    /* 免責聲明僅在匯出時附加，不寫入使用者輸入內容中 */
+
+    return (
+        "本文件由「違反水利法裁罰案例 AI Prompt 產生器」輔助整理，" +
+        "內容係依 GPT 研究結果彙整，不取代主管機關依法調查、" +
+        "證據認定、法規適用及最終行政裁量。"
+    );
+}
+
+
+/* =========================================================
+   Markdown → HTML 輕量轉換器
+   （零外部套件；處理 GPT 回覆常見的 # 標題、**粗體**、
+   * 斜體、`code`、- 條列、1. 編號清單、| 表格、--- 分隔線）
+   ========================================================= */
+
+function markdownInlineToHtml(line) {
+
+    var text = escapeHtml(line);
+
+    /* 行內程式碼 `code` */
+    text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
+
+    /* 粗斜體 ***text*** */
+    text = text.replace(/\*\*\*([^*]+)\*\*\*/g, "<strong><em>$1</em></strong>");
+
+    /* 粗體 **text** 或 __text__ */
+    text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    text = text.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+
+    /* 斜體 *text* 或 _text_（避免影響未成對的星號） */
+    text = text.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
+    text = text.replace(/(^|[^_])_([^_\n]+)_(?!_)/g, "$1<em>$2</em>");
+
+    return text;
+}
+
+function isTableSeparatorLine(line) {
+
+    /* 例如：|---|---:|:---| 或 --- | --- */
+
+    var trimmed = line.trim();
+
+    if (trimmed === "") {
+        return false;
+    }
+
+    return /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$/.test(trimmed);
+}
+
+function parseTableRow(line) {
+
+    var trimmed = line.trim().replace(/^\|/, "").replace(/\|$/, "");
+
+    return trimmed.split("|").map(function(cell) {
+        return cell.trim();
+    });
+}
+
+function markdownToHtml(markdown) {
+
+    var lines = String(markdown).replace(/\r\n/g, "\n").split("\n");
+    var htmlParts = [];
+
+    var i = 0;
+    var listBuffer = [];
+    var listType = null; /* "ul" 或 "ol" */
+
+    function flushList() {
+
+        if (listBuffer.length === 0) {
+            return;
+        }
+
+        var tag = listType === "ol" ? "ol" : "ul";
+
+        htmlParts.push("<" + tag + ">");
+
+        for (var k = 0; k < listBuffer.length; k++) {
+            htmlParts.push("<li>" + markdownInlineToHtml(listBuffer[k]) + "</li>");
+        }
+
+        htmlParts.push("</" + tag + ">");
+
+        listBuffer = [];
+        listType = null;
+    }
+
+    while (i < lines.length) {
+
+        var line = lines[i];
+        var trimmed = line.trim();
+
+        /* 空白行 */
+
+        if (trimmed === "") {
+            flushList();
+            i++;
+            continue;
+        }
+
+        /* 標題 # ~ ###### */
+
+        var headerMatch = trimmed.match(/^(#{1,6})\s+(.*)$/);
+
+        if (headerMatch) {
+            flushList();
+            var level = headerMatch[1].length;
+            htmlParts.push(
+                "<h" + (level + 1) + ">" +
+                markdownInlineToHtml(headerMatch[2]) +
+                "</h" + (level + 1) + ">"
+            );
+            i++;
+            continue;
+        }
+
+        /* 表格：目前行含 | 且下一行是分隔線 */
+
+        if (
+            trimmed.indexOf("|") !== -1 &&
+            i + 1 < lines.length &&
+            isTableSeparatorLine(lines[i + 1])
+        ) {
+
+            flushList();
+
+            var headerCells = parseTableRow(trimmed);
+            var rows = [];
+
+            i += 2; /* 跳過標題列與分隔線 */
+
+            while (i < lines.length && lines[i].trim() !== "" && lines[i].indexOf("|") !== -1) {
+                rows.push(parseTableRow(lines[i]));
+                i++;
+            }
+
+            htmlParts.push("<table class='md-table'><thead><tr>");
+
+            headerCells.forEach(function(cell) {
+                htmlParts.push("<th>" + markdownInlineToHtml(cell) + "</th>");
+            });
+
+            htmlParts.push("</tr></thead><tbody>");
+
+            rows.forEach(function(row) {
+                htmlParts.push("<tr>");
+                row.forEach(function(cell) {
+                    htmlParts.push("<td>" + markdownInlineToHtml(cell) + "</td>");
+                });
+                htmlParts.push("</tr>");
+            });
+
+            htmlParts.push("</tbody></table>");
+
+            continue;
+        }
+
+        /* 分隔線 --- / *** / ___ */
+
+        if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+            flushList();
+            htmlParts.push("<hr>");
+            i++;
+            continue;
+        }
+
+        /* 無序清單 - item / * item */
+
+        var ulMatch = trimmed.match(/^[-*]\s+(.*)$/);
+
+        if (ulMatch) {
+
+            if (listType !== "ul") {
+                flushList();
+                listType = "ul";
+            }
+
+            listBuffer.push(ulMatch[1]);
+            i++;
+            continue;
+        }
+
+        /* 有序清單 1. item */
+
+        var olMatch = trimmed.match(/^\d+\.\s+(.*)$/);
+
+        if (olMatch) {
+
+            if (listType !== "ol") {
+                flushList();
+                listType = "ol";
+            }
+
+            listBuffer.push(olMatch[1]);
+            i++;
+            continue;
+        }
+
+        /* 一般段落 */
+
+        flushList();
+        htmlParts.push("<p>" + markdownInlineToHtml(trimmed) + "</p>");
+        i++;
+    }
+
+    flushList();
+
+    return htmlParts.join("\n");
+}
+
+
+/* =========================================================
+   匯出 Word（.doc，以 HTML 封裝，不依賴任何外部套件或伺服器）
+   ========================================================= */
+
+function exportWord() {
+
+    var data = getExportContent();
+
+    if (data.body.trim() === "") {
+        alert("請先於「GPT 研究結果內容」貼上內容後再匯出。");
+        return;
+    }
+
+    var safeTitle = escapeHtml(data.title);
+    var bodyHtml = markdownToHtml(data.body);
+
+    var htmlDoc =
+        "<html xmlns:o='urn:schemas-microsoft-com:office:office' " +
+        "xmlns:w='urn:schemas-microsoft-com:office:word' " +
+        "xmlns='http://www.w3.org/TR/REC-html40'>" +
+        "<head><meta charset='utf-8'><title>" + safeTitle + "</title>" +
+        "<style>" +
+        "body{font-family:'標楷體','Microsoft JhengHei',Arial,sans-serif;font-size:14pt;line-height:1.8;}" +
+        "h1{font-size:18pt;color:#0b3c6f;}" +
+        "h2{font-size:16pt;color:#0b3c6f;}" +
+        "h3{font-size:15pt;color:#145da0;}" +
+        "h4,h5,h6{font-size:14pt;color:#145da0;}" +
+        "p{margin:8pt 0;}" +
+        "ul,ol{margin:4pt 0 4pt 20pt;}" +
+        "code{font-family:Consolas,monospace;background:#f1f3f5;padding:1pt 4pt;}" +
+        ".meta{color:#667085;font-size:11pt;margin-bottom:16px;}" +
+        "table.md-table{border-collapse:collapse;width:100%;margin:10pt 0;}" +
+        "table.md-table th,table.md-table td{border:1px solid #999;padding:6pt 8pt;font-size:12pt;text-align:left;}" +
+        "table.md-table th{background:#e7edf3;}" +
+        "</style></head><body>" +
+        "<h1>" + safeTitle + "</h1>" +
+        "<div class='meta'>產製時間：" + new Date().toLocaleString("zh-TW") + "</div>" +
+        "<div class='meta'>" + buildExportBodyHtml() + "</div>" +
+        "<hr>" +
+        bodyHtml +
+        "</body></html>";
+
+    var blob =
+        new Blob(
+            ["\ufeff", htmlDoc],
+            { type: "application/msword" }
+        );
+
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+
+    link.href = url;
+    link.download = sanitizeFileName(data.title) + ".doc";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setTimeout(function() {
+        URL.revokeObjectURL(url);
+    }, 1000);
+
+    showExportStatus("✓ Word 檔已下載，可用 Microsoft Word 開啟並繼續編輯排版。");
+}
+
+
+/* =========================================================
+   匯出 PDF（開啟新視窗並呼叫瀏覽器原生列印，另存為PDF）
+   ========================================================= */
+
+function exportPdf() {
+
+    var data = getExportContent();
+
+    if (data.body.trim() === "") {
+        alert("請先於「GPT 研究結果內容」貼上內容後再匯出。");
+        return;
+    }
+
+    var safeTitle = escapeHtml(data.title);
+    var bodyHtml = markdownToHtml(data.body);
+
+    var printWindow = window.open("", "_blank");
+
+    if (!printWindow) {
+        alert("瀏覽器阻擋了新視窗，請允許此網站的彈出視窗後再試一次。");
+        return;
+    }
+
+    var printHtml =
+        "<!DOCTYPE html><html lang='zh-Hant'><head><meta charset='utf-8'>" +
+        "<title>" + safeTitle + "</title>" +
+        "<style>" +
+        "body{font-family:'Noto Sans TC','Microsoft JhengHei',Arial,sans-serif;line-height:1.8;padding:40px;color:#1f2937;}" +
+        "h1{font-size:20px;color:#0b3c6f;border-bottom:2px solid #145da0;padding-bottom:8px;}" +
+        "h2{font-size:18px;color:#0b3c6f;margin-top:24px;}" +
+        "h3{font-size:16px;color:#145da0;margin-top:20px;}" +
+        "h4,h5,h6{font-size:15px;color:#145da0;}" +
+        "p{margin:8px 0;}" +
+        "ul,ol{margin:4px 0 4px 22px;}" +
+        "code{font-family:Consolas,Monaco,monospace;background:#f1f3f5;padding:1px 5px;border-radius:3px;}" +
+        ".meta{color:#667085;font-size:12px;margin-bottom:6px;}" +
+        "table.md-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:13px;}" +
+        "table.md-table th,table.md-table td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;}" +
+        "table.md-table th{background:#e7edf3;}" +
+        "table.md-table tr:nth-child(even) td{background:#f8fafc;}" +
+        "@media print{ body{padding:15mm;} }" +
+        "</style></head><body>" +
+        "<h1>" + safeTitle + "</h1>" +
+        "<div class='meta'>產製時間：" + new Date().toLocaleString("zh-TW") + "</div>" +
+        "<div class='meta'>" + buildExportBodyHtml() + "</div>" +
+        "<hr>" +
+        bodyHtml +
+        "</body></html>";
+
+    printWindow.document.open();
+    printWindow.document.write(printHtml);
+    printWindow.document.close();
+
+    printWindow.onload = function() {
+        printWindow.focus();
+        printWindow.print();
+    };
+
+    showExportStatus("✓ 已開啟列印視窗，請在列印目的地選擇「另存為 PDF」。");
+}
+
+
+/* =========================================================
+   清除匯出頁籤內容
+   ========================================================= */
+
+function clearExportForm() {
+
+    var titleEl = document.getElementById("exportTitle");
+    var bodyEl = document.getElementById("gptResultInput");
+    var status = document.getElementById("exportStatus");
+
+    if (titleEl) {
+        titleEl.value = "";
+    }
+
+    if (bodyEl) {
+        bodyEl.value = "";
+    }
+
+    if (status) {
+        status.classList.remove("show");
+    }
+}
+
+
+/* =========================================================
+   清除
+   ========================================================= */
+
+function clearForm() {
+
+    var answer = confirm(
+        "確定要清除目前輸入的案件資料嗎？"
+    );
+
+
+    if (!answer) {
+        return;
+    }
+
+
+    var inputs =
+        document.querySelectorAll(
+            "input, textarea"
+        );
+
+
+    for (var i = 0; i < inputs.length; i++) {
+
+        var element = inputs[i];
+
+
+        if (element.id === "promptOutput") {
+            element.value = "";
+            continue;
+        }
+
+
+        if (element.type === "checkbox") {
+            element.checked =
+                element.defaultChecked;
+            continue;
+        }
+
+
+        element.value = "";
+    }
+
+
+    var selects =
+        document.querySelectorAll("select");
+
+
+    for (var j = 0; j < selects.length; j++) {
+
+        selects[j].selectedIndex = 0;
+    }
+
+
+    var status =
+        document.getElementById("status");
+
+
+    if (status) {
+        status.classList.remove("show");
+    }
+
+
+    switchTab("basic");
+}
+
+
+/* =========================================================
+   頁面載入完成後綁定按鈕
+   ========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+
+        /* ---------- Tab ---------- */
+
+        var tabs =
+            document.querySelectorAll(".tab");
+
+
+        for (var i = 0; i < tabs.length; i++) {
+
+            tabs[i].addEventListener(
+                "click",
+                function() {
+
+                    switchTab(
+                        this.getAttribute("data-tab")
+                    );
+
+                }
+            );
+
+        }
+
+
+        /* ---------- 動作按鈕統一綁定（優化：集中管理，減少重複程式碼） ---------- */
+
+        var actionButtons = [
+            { id: "generateBtn", handler: generatePrompt },
+            { id: "copyBtn",     handler: copyPrompt },
+            { id: "downloadBtn", handler: downloadPrompt },
+            { id: "clearBtn",    handler: clearForm },
+            { id: "exportWordBtn", handler: exportWord },
+            { id: "exportPdfBtn",  handler: exportPdf },
+            { id: "clearExportBtn", handler: clearExportForm }
+        ];
+
+        actionButtons.forEach(function(item) {
+
+            var btn = document.getElementById(item.id);
+
+            if (!btn) {
+                return;
+            }
+
+            btn.addEventListener("click", function(event) {
+                event.preventDefault();
+                item.handler();
+            });
+
+        });
+
+
+        /* ---------- Console 測試 ---------- */
+
+        console.log(
+            "水利法 AI Prompt 系統 JavaScript 已成功載入。"
+        );
+
+    }
+);
+
+</script>
+
+
+<script>
+/* Rust 後端自動存檔：表單欄位持久化至 /api/state（本機 data/state.json） */
+(function(){
+  let timer=null, restoring=false;
+  function collect(){
+    const fields={};
+    document.querySelectorAll('input[id],select[id],textarea[id]').forEach(el=>{
+      if(el.type==='checkbox'||el.type==='radio') fields[el.id]={checked:el.checked};
+      else fields[el.id]={value:el.value};
+    });
+    return {fields:fields, saved_at:new Date().toISOString()};
+  }
+  function save(){
+    if(restoring) return;
+    clearTimeout(timer);
+    timer=setTimeout(()=>{
+      fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(collect())}).catch(()=>{});
+    },600);
+  }
+  async function restore(){
+    try{
+      const r=await fetch('/api/state');
+      if(!r.ok) return;
+      const data=await r.json();
+      if(!data.fields) return;
+      restoring=true;
+      Object.entries(data.fields).forEach(([id,v])=>{
+        const el=document.getElementById(id);
+        if(!el) return;
+        if('checked' in v) el.checked=!!v.checked;
+        else if('value' in v) el.value=v.value;
+      });
+      restoring=false;
+    }catch(e){ restoring=false; }
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    restore();
+    document.addEventListener('input',save);
+    document.addEventListener('change',save);
+  });
+})();
+</script>
+</body>
+</html>

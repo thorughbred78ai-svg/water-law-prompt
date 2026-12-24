@@ -1,0 +1,18 @@
+[package]
+name = "water-law-prompt"
+version = "0.1.0"
+edition = "2021"
+description = "違反水利法裁罰案例 AI Prompt 產生器：Rust axum 單一服務，案件表單產製研究 Prompt、報告匯出，後端 JSON 持久化"
+license = "MIT"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
