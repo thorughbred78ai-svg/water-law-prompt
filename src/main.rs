@@ -60,6 +60,62 @@ async fn delete_state() -> impl IntoResponse {
     (StatusCode::OK, Json(json!({"status": "cleared"})))
 }
 
+
+// systemd socket activation + idle auto-exit (no extra dependencies).
+static LAST_ACTIVITY: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+fn idle_now_secs() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or(0)
+}
+
+async fn track_activity(
+    req: axum::extract::Request,
+    next: axum::middleware::Next,
+) -> axum::response::Response {
+    LAST_ACTIVITY.store(idle_now_secs(), std::sync::atomic::Ordering::Relaxed);
+    let resp = next.run(req).await;
+    LAST_ACTIVITY.store(idle_now_secs(), std::sync::atomic::Ordering::Relaxed);
+    resp
+}
+
+fn spawn_idle_exit() {
+    LAST_ACTIVITY.store(idle_now_secs(), std::sync::atomic::Ordering::Relaxed);
+    let timeout: u64 = std::env::var("IDLE_TIMEOUT_SECS")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(600);
+    if timeout == 0 {
+        return;
+    }
+    std::thread::spawn(move || loop {
+        std::thread::sleep(std::time::Duration::from_secs(timeout.min(5).max(1)));
+        let last = LAST_ACTIVITY.load(std::sync::atomic::Ordering::Relaxed);
+        if idle_now_secs().saturating_sub(last) >= timeout {
+            println!("idle timeout ({timeout}s) reached, exiting");
+            std::process::exit(0);
+        }
+    });
+}
+
+async fn make_listener(addr: &str) -> std::io::Result<tokio::net::TcpListener> {
+    let listen_fds: i32 = std::env::var("LISTEN_FDS")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(0);
+    if listen_fds >= 1 {
+        use std::os::unix::io::FromRawFd;
+        // systemd passes the listening socket as fd 3.
+        let std_listener = unsafe { std::net::TcpListener::from_raw_fd(3) };
+        std_listener.set_nonblocking(true)?;
+        tokio::net::TcpListener::from_std(std_listener)
+    } else {
+        tokio::net::TcpListener::bind(addr).await
+    }
+}
+
 #[tokio::main]
 async fn main() {
     let app = Router::new()
@@ -67,7 +123,9 @@ async fn main() {
         .route("/api/health", get(health))
         .route("/api/state", get(get_state).put(put_state).delete(delete_state));
     let addr = std::env::var("BIND_ADDR").unwrap_or_else(|_| "127.0.0.1:8897".to_string());
-    let listener = tokio::net::TcpListener::bind(&addr).await.expect("bind failed");
+    let listener = make_listener(&addr).await.expect("bind failed");
     println!("water-law-prompt listening on http://{addr}");
+    spawn_idle_exit();
+    let app = app.layer(axum::middleware::from_fn(track_activity));
     axum::serve(listener, app).await.expect("server failed");
 }

@@ -1,0 +1,12 @@
+[Unit]
+Description=water-law-prompt
+After=network.target
+
+[Service]
+WorkingDirectory=%h/projects/water-law-prompt
+ExecStart=%h/projects/water-law-prompt/target/release/water-law-prompt
+Environment=IDLE_TIMEOUT_SECS=600
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

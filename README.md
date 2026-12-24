@@ -43,11 +43,34 @@ After=network.target
 [Service]
 WorkingDirectory=%h/projects/water-law-prompt
 ExecStart=%h/projects/water-law-prompt/target/release/water-law-prompt
+Environment=IDLE_TIMEOUT_SECS=600
 Restart=on-failure
 
 [Install]
 WantedBy=default.target
 ```
+
+## systemd socket activation（閒置自動停）
+
+systemd user unit 範本見 `systemd/water-law-prompt.service` 與
+`systemd/water-law-prompt.socket`。平時只有 socket 在監聽 `127.0.0.1:8897`，
+第一個連線進來才啟動服務（systemd 以 fd 3 傳入 listening socket，程式偵測
+`LISTEN_FDS` 後接手，無額外依賴）；閒置 `IDLE_TIMEOUT_SECS` 秒（service 預設
+600）無請求，程序以 exit 0 自動退出釋放資源（`Restart=on-failure` 不會重啟），
+下次連線再由 socket 喚醒（本機實測首次喚醒約 15ms）。
+
+```bash
+cp systemd/water-law-prompt.service systemd/water-law-prompt.socket ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user disable --now water-law-prompt.service   # 不要 enable service 本身
+systemctl --user enable --now water-law-prompt.socket
+curl http://127.0.0.1:8897/api/health          # 觸發喚醒
+```
+
+- `IDLE_TIMEOUT_SECS=0` 可停用閒置退出；直接執行 binary（無 `LISTEN_FDS`）時
+  仍自行 bind `BIND_ADDR`（預設 `127.0.0.1:8897`），行為不變。
+- 若要改回常駐：先 `systemctl --user disable --now water-law-prompt.socket`，
+  再 enable service，避免 socket 與服務同時 bind 同一 port。
 
 ## 授權
 
