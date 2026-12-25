@@ -30,6 +30,10 @@
 - API：`GET /api/health`、`GET/PUT/DELETE /api/state`（表單狀態 JSON，原子寫入，單檔上限 10MB，結構驗證須含 `fields` 物件）
 - 資料存於 `data/`（可用 `DATA_DIR` 覆寫），不進版控
 
+### Telegram 查詢與推播範例
+
+[`telegram/`](telegram/) 提供標準函式庫 Python Bot 範例：`/status`、`/subscribe` 指令查詢與訂閱推播（去重）。token 只走 `TELEGRAM_BOT_TOKEN` 環境變數、chat id 白名單，詳見 [telegram/README.md](telegram/README.md)。
+
 ### 建置與執行
 
 ```bash
@@ -112,6 +116,10 @@ Helps case officers organize the facts of Water Act violation cases, generate a 
 - Binds `127.0.0.1:8897` (overridable with `BIND_ADDR`), local access only, no login authentication
 - API: `GET /api/health`, `GET/PUT/DELETE /api/state` (form-state JSON, atomic writes, 10MB single-file limit, structure validation requiring a `fields` object)
 - Data stored in `data/` (overridable with `DATA_DIR`), not under version control
+
+### Telegram query & push example
+
+[`telegram/`](telegram/) contains a standard-library Python bot example: `/status`, `/subscribe` queries plus deduplicated subscription pushes. Token via `TELEGRAM_BOT_TOKEN` environment only, chat-ID allow-list; see [telegram/README.md](telegram/README.md).
 
 ### Build and run
 
