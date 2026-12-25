@@ -1,3 +1,10 @@
+
+// 全域記憶體分配器：mimalloc（Microsoft 維護，小體積、高效能；
+// 可用 --no-default-features 關閉，改回系統分配器）。
+#[cfg(feature = "mimalloc")]
+#[global_allocator]
+static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+
 use axum::{
     body::Bytes,
     http::StatusCode,
