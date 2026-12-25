@@ -3,7 +3,7 @@ Description=water-law-prompt
 After=network.target
 
 [Service]
-Environment=MIMALLOC_ARENA_EAGER_COMMIT=0
+Environment=MIMALLOC_ARENA_EAGER_COMMIT=0 MIMALLOC_PURGE_DELAY=0
 WorkingDirectory=%h/projects/water-law-prompt
 ExecStart=%h/projects/water-law-prompt/target/release/water-law-prompt
 Environment=IDLE_TIMEOUT_SECS=600
