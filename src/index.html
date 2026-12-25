@@ -2672,5 +2672,238 @@ document.addEventListener(
   });
 })();
 </script>
+<script>
+/* i18n: Traditional Chinese / English instant toggle.
+   Dictionary-based DOM translation layer: existing logic, APIs and stored
+   data values are untouched. Option values and input/textarea values are
+   never rewritten; only visible text, placeholder/title/aria-label,
+   document title, alert/confirm messages and Chart.js labels translate.
+   User-entered / seed data and proper nouns not in the dictionary stay
+   in the original language. Preference persists in localStorage. */
+(function () {
+  var STORAGE_KEY = 'water-law-prompt-lang';
+  var DICT = {"AI 網路搜尋設定": "AI web-search settings", "AI 防止虛構資料規則": "AI anti-fabrication rules", "GPT 研究 Prompt": "GPT research Prompt", "GPT 研究 Prompt 已成功產生。請按「複製 Prompt」後貼到 GPT。": "GPT research Prompt generated successfully. Click \"Copy Prompt\" and paste it into GPT.", "GPT 研究結果內容（請完整貼上）": "GPT research result content (paste in full)", "Prompt 已產生，可以複製後貼到 GPT。": "Prompt generated; copy it and paste it into GPT.", "Prompt 已複製。": "Prompt copied.", "Prompt 版本": "Prompt version", "Word 檔已下載，可用 Microsoft Word 開啟並繼續編輯排版。": "Word file downloaded; open it in Microsoft Word to continue editing and formatting.", "「匯出 PDF」會開啟新視窗並自動叫出瀏覽器列印功能，": "\"Export PDF\" opens a new window and automatically invokes the browser print function;", "「匯出 Word」會下載 .doc 檔，可直接以 Microsoft Word 開啟並繼續編輯排版；": "\"Export Word\" downloads a .doc file that can be opened directly in Microsoft Word for further editing and formatting;", "一、案件基本資料": "1. Basic case information", "七、產製 Prompt": "7. Generate Prompt", "三、違規規模與結果": "3. Violation scale and consequences", "三種版本皆保留「禁止捏造」與「個資保護」強制規則，差異僅在於輸出的詳細程度與呈現方式。": "All three versions retain the mandatory \"no fabrication\" and \"personal-data protection\" rules; they differ only in output detail and presentation.", "下載 TXT": "Download TXT", "不取代主管機關依法調查、證據認定、法規適用及最終行政裁量。": "it does not replace the competent authority's lawful investigation, evidence determination, application of law, or final administrative discretion.", "不明": "Unknown", "不要貼入含有姓名、電話、地址、身分證字號等資料的原始文件。": "Do not paste original documents containing names, phone numbers, addresses, ID numbers, etc.", "不適用": "Not applicable", "主張不知道土地位於河川區域；": "claims not to have known the land was in a river area;", "主張原有建物早已存在；": "claims the original building already existed;", "主張已取得其他機關許可等。": "claims to have obtained permission from another agency, etc.", "二、違反法規資料": "2. Violated-regulation information", "五、補充事實與證據": "5. Supplementary facts and evidence", "使用方式：": "How to use: ", "使用注意：": "Usage note: ", "例如行政罰法、河川管理相關規定等。請勿輸入個人資料。": "e.g. Administrative Penalty Act, river-management rules, etc. Do not enter personal data.", "例：桃園市大溪區大漢溪河川區域違規建造房屋案例研究報告": "e.g. Research report on the illegal house construction case in the Dahan Creek river area, Daxi District, Taoyuan City", "依《經濟部辦理違反水利法案件裁罰要點》進行案例比對與裁罰一致性研究": "Case comparison and penalty-consistency research under the Ministry of Economic Affairs Guidelines for Handling Water Act Violation Penalty Cases", "個資保護：": "Personal-data protection: ", "個資提醒：": "Personal-data reminder: ", "優先政府官方網站": "Prioritize official government websites", "八、貼上 GPT 研究結果並匯出報告": "8. Paste GPT research results and export report", "六、AI 網路搜尋設定": "6. AI web-search settings", "其他": "Other", "其他可能涉及法規": "Other potentially relevant regulations", "其他組織": "Other organization", "其他量化資料": "Other quantitative data", "再次提醒：": "Reminder again: ", "再選擇「匯出 Word」或「匯出 PDF」。匯出前請再次確認內容未包含個人資料。": "then choose \"Export Word\" or \"Export PDF\". Before exporting, confirm again that the content contains no personal data.", "創建者": "Creator", "匯出 PDF（開啟列印視窗）": "Export PDF (open print window)", "匯出 Word 或 PDF": "Export Word or PDF", "匯出 Word（.doc）": "Export Word (.doc)", "匯出前請確認 GPT 回覆內容未包含姓名、身分證字號、電話、": "Before exporting, confirm GPT's reply contains no names, ID numbers, phone numbers,", "匯出報告": "Export report", "可能有": "Possibly", "可能涉及": "Possibly involved", "可能適用之裁罰條文": "Potentially applicable penalty provision", "向長官報告版": "Report-to-supervisor version", "向長官報告版（結論先行、條列易讀，適合口頭或書面簡報）": "Report-to-supervisor version (conclusions first, easy-to-read bullets; suitable for oral or written briefings)", "否": "No", "四、責任與裁罰情狀": "4. Responsibility and penalty circumstances", "地址、電子郵件、銀行帳號或其他個人資料。": "addresses, email addresses, bank account numbers or other personal data.", "地址、電子郵件、銀行帳號或其他個人資料，如有請先手動移除或去識別化。": "addresses, email addresses, bank account numbers or other personal data; if it does, remove or de-identify it manually first.", "報告標題（預設帶入案件名稱，可自行修改）": "Report title (defaults to the case name; editable)", "大溪區": "Daxi District", "大漢溪": "Dahan Creek", "如未跳出視窗，請確認瀏覽器未阻擋此網站的彈出視窗。": "If no window appears, confirm the browser is not blocking pop-ups from this site.", "如案件文件包含個資，請於使用前先行去識別化。": "If case documents contain personal data, de-identify them before use.", "完整分析版": "Full analysis version", "完整分析版（15段完整分析，適合正式研究與存檔）": "Full analysis version (15-section complete analysis; suitable for formal research and archiving)", "將 GPT 完整回覆貼到「匯出報告」頁籤": "Paste GPT's full reply into the \"Export report\" tab", "尚待確認": "To be confirmed", "尚未完成": "Not yet completed", "已完成": "Completed", "已移送司法機關": "Referred to judicial authorities", "已開啟列印視窗，請在列印目的地選擇「另存為 PDF」。": "Print window opened; select \"Save as PDF\" as the print destination.", "希望搜尋的相似案例數量": "Desired number of similar cases to search", "平方公尺": "square meters", "建築物／構造物規模": "Building / structure scale", "建議流程：": "Recommended workflow: ", "建造面積約653.48平方公尺，涉及水利法第78條第4款。": "Construction area about 653.48 square meters, involving Article 78, Paragraph 4 of the Water Act.", "強制找相似案件": "Require finding similar cases", "找不到 Prompt 輸出欄位。": "Prompt output field not found.", "找不到的案件不得自行創造。": "Cases that cannot be found must not be invented.", "承辦人希望 AI 特別比較的因素": "Factors the case officer wants AI to compare in particular", "提示：": "Tip: ", "搜尋政府公報": "Search government gazettes", "搜尋水利署／河川分署": "Search Water Resources Agency / River Management Offices", "搜尋法院裁判": "Search court judgments", "搜尋行政裁罰／處分書": "Search administrative penalties / disposition documents", "政府機關": "Government agency", "故意": "Intentional", "故意／過失": "Intent / negligence", "是": "Yes", "是否共同違法": "Was the violation committed jointly?", "是否取得其他目的事業主管機關同意": "Was consent obtained from another competent authority for the purpose?", "是否可能涉及刑事責任": "Could criminal liability be involved?", "是否屬五年內再次違反水利法": "Is this a repeat Water Act violation within five years?", "是否屬組織成員執行職務行為": "Was it an act by an organization member performing duties?", "是否已回復原狀／拆除／清除": "Has the original state been restored / demolished / cleared?", "是否影響水利設施安全": "Does it affect water-facility safety?", "是否有不法利益": "Was there unlawful gain?", "是否造成他人損害": "Did it cause damage to others?", "是否首度查獲": "Was this the first detection?", "是，不同組織": "Yes, different organizations", "是，二以上自然人": "Yes, two or more natural persons", "有": "Yes", "有人員傷亡": "Personal injury or death", "有財產損害": "Property damage", "未提供": "Not provided", "本功能未使用任何外部套件或連線第三方伺服器，內容僅在您的瀏覽器本機產生。": "this feature uses no external packages and connects to no third-party server; content is generated only locally in your browser.", "本工具不應輸入個人資料。": "Personal data should not be entered into this tool.", "本工具係行政裁罰研究及案例一致性分析輔助工具，": "This tool is an aid for administrative-penalty research and case-consistency analysis;", "本示範資料係作為系統操作示例；正式案件請先去識別化。": "This demo data is a system-operation example; de-identify real cases first.", "桃園市": "Taoyuan City", "桃園市大溪區大漢溪河川區域違規建造房屋案例。": "Case of illegal house construction in the Dahan Creek river area, Daxi District, Taoyuan City.", "案件名稱、地號等資料如可能識別特定自然人，建議使用「○○段○○地號」等去識別化方式。": "If data such as case names or land parcel numbers could identify a specific natural person, use a de-identified form such as \"XX section, parcel XX\".", "案件名稱／案件編號（請勿填個資）": "Case name / case number (do not enter personal data)", "案件基本資料": "Basic case information", "每一個實際裁罰案例均應提供可直接開啟的原始來源網址。": "Every actual penalty case should provide a directly openable original-source URL.", "水利法": "Water Act", "水利法 AI Prompt 系統 JavaScript 已成功載入。": "Water Act AI Prompt system JavaScript loaded successfully.", "河川區域": "river area", "河川／排水／水庫等管理區域": "Managed area such as river / drainage / reservoir", "法人／公司（請勿輸入個人資料）": "Legal person / company (do not enter personal data)", "清除全部": "Clear all", "清除本頁內容": "Clear this page", "瀏覽器未允許自動複製。": "The browser did not allow automatic copying.", "瀏覽器阻擋了新視窗，請允許此網站的彈出視窗後再試一次。": "The browser blocked the new window; allow pop-ups for this site and try again.", "無": "No", "無法確認": "Cannot be confirmed", "無法確認的案件名稱、案號、處分日期、處分機關、": "Case names, case numbers, disposition dates, disposition agencies,", "無法自動複製。": "Automatic copying failed.", "現在可以開啟 GPT 並貼上。": "You can now open GPT and paste it.", "現場照片、附件及文件如含個資，請先去識別化後再提供給 AI。": "If site photos, attachments or documents contain personal data, de-identify them before providing them to AI.", "現場調查紀錄／照片／測量資料摘要": "Summary of site investigation records / photos / survey data", "產生 GPT 研究 Prompt": "Generate GPT research Prompt", "產生 Prompt": "Generate Prompt", "產製 Prompt": "Generate Prompt", "產製前再次確認：": "Confirm again before generating: ", "疑似違反水利法條文": "Water Act provision suspected to be violated", "目前尚待確認": "To be confirmed", "研究報告": "research report", "確定要清除目前輸入的案件資料嗎？": "Clear the currently entered case data?", "第78條第4款": "Article 78, Paragraph 4", "精簡版": "Compact version", "精簡版（僅列關鍵結論與必要依據，適合快速參考）": "Compact version (key conclusions and necessary grounds only; suitable for quick reference)", "組織與自然人共同": "Organization and natural person jointly", "經濟部辦理違反水利法案件裁罰要點": "Ministry of Economic Affairs Guidelines for Handling Water Act Violation Penalty Cases", "罰鍰金額或網址，必須標示「未查得」或「無法確認」。": "fine amounts or URLs that cannot be confirmed must be marked \"not found\" or \"cannot be confirmed\".", "自然人（請勿輸入姓名）": "Natural person (do not enter a name)", "至少": "At least", "至少10件": "At least 10 cases", "至少15件": "At least 15 cases", "至少20件": "At least 20 cases", "至少5件": "At least 5 cases", "致生災害": "Caused a disaster", "行為人可填「行為人A」、「某公司」等代稱。": "For the actor, use an alias such as \"Actor A\" or \"a certain company\".", "行為人身分": "Actor identity", "行為人陳述或抗辯": "Actor's statement or defense", "行為發生地點（請去識別化）": "Location of the act (de-identify)", "補充事實與證據": "Supplementary facts and evidence", "複製 Prompt": "Copy Prompt", "要求 GPT 使用網路搜尋": "Ask GPT to use web search", "請先於「GPT 研究結果內容」貼上內容後再匯出。": "Paste content into \"GPT research result content\" before exporting.", "請勿輸入姓名、身分證字號、電話、手機、地址、電子郵件等個資。": "Do not enter personal data such as names, ID numbers, telephone or mobile numbers, addresses, or email addresses.", "請勿輸入銀行帳號、財產資料、醫療資料或其他敏感個人資料。": "Do not enter bank account numbers, property data, medical data, or other sensitive personal data.", "請只輸入去識別化後的客觀事實。": "Enter only de-identified objective facts.", "請在 GPT 完成研究後，將其完整回覆內容複製，貼於下方文字框，": "After GPT completes the research, copy its full reply and paste it into the text box below,", "請在列印目的地（Destination）選擇「另存為 PDF」。": "select \"Save as PDF\" as the print destination.", "請將 GPT 的完整回覆內容貼於此處...": "Paste GPT's full reply here...", "請手動選取 Prompt 後按 Ctrl+C。": "Select the Prompt manually and press Ctrl+C.", "請按「產生 GPT 研究 Prompt」。": "Click \"Generate GPT research Prompt\".", "請確認 HTML 中存在 id=\"promptOutput\"。": "Confirm that id=\"promptOutput\" exists in the HTML.", "請確認輸入內容沒有包含姓名、身分證字號、電話、": "Confirm the input contains no names, ID numbers, phone numbers,", "請輸入去識別化後的抗辯內容，例如：": "Enter the de-identified defense, e.g.:", "責任與裁罰情狀": "Responsibility and penalty circumstances", "貼上 Prompt": "Paste Prompt", "逐筆點開官方來源查證": "Open and verify each official source", "過失": "Negligent", "違反水利法裁罰案例 AI Prompt 產生器": "Water Act Violation Penalty Case AI Prompt Generator", "違反水利法裁罰案例研究報告": "Water Act violation penalty case research report", "違反法規資料": "Violated-regulation information", "違規態樣": "Violation pattern", "違規發現日期": "Date violation was discovered", "違規規模與結果": "Violation scale and consequences", "違規面積": "Violation area", "違規體積": "Violation volume", "選擇 Prompt 版本": "Select Prompt version", "部分取得": "Partially obtained", "部分完成": "Partially completed", "重要：請勿輸入個人資料": "Important: do not enter personal data", "開啟 GPT": "Open GPT", "開啟 GPT 網頁": "Open GPT website", "非法人團體": "Unincorporated association", "預設示範案例：": "Default demo case: ", "進行案例比對與裁罰一致性研究": "case comparison and penalty-consistency research", "網路搜尋設定": "web-search settings", "案件名稱": "Case name", "案件編號": "case number", "請勿填個資": "do not enter personal data", "河川": "river", "排水": "drainage", "水庫": "reservoir", "管理區域": "managed area", "法人": "Legal person", "公司": "company", "請勿輸入個人資料": "do not enter personal data", "建築物": "Building", "構造物": "structure", "規模": "scale", "是否已回復原狀": "Has the original state been restored", "拆除": "demolished", "清除": "Clear", "現場調查紀錄": "Site investigation records", "照片": "photos", "測量資料摘要": "survey data summary", "搜尋行政裁罰": "Search administrative penalties", "處分書": "disposition documents", "搜尋水利署": "Search Water Resources Agency", "河川分署": "River Management Offices", "防止虛構資料規則": "anti-fabrication rules", "版本": "version", "已產生": "generated", "可以複製後貼到": "copy it and paste it into", "研究": "research", "研究結果內容": "research result content", "請完整貼上": "paste in full", "請將": "Paste", "的完整回覆內容貼於此處": "'s full reply here", "匯出": "Export", "會開啟新視窗並自動叫出瀏覽器列印功能": "opens a new window and automatically invokes the browser print function", "會下載": "downloads a", "檔": "file", "可直接以": "can be opened directly in", "開啟並繼續編輯排版": "to continue editing and formatting", "已成功產生": "generated successfully", "請按": "Click", "後貼到": "and paste it into", "已複製": "copied", "請手動選取": "Select the", "後按": "manually and press", "已下載": "downloaded", "可用": "open it in", "頁籤": "tab", "段": "section", "地號": "parcel number", "小段": "subsection"};
+  var keys = Object.keys(DICT).sort(function (a, b) { return b.length - a.length; });
+  var CJK = /[\u3400-\u9fff]/;
+  var PUNCT = { '，': ', ', '。': '. ', '：': ': ', '；': '; ', '？': '? ', '！': '! ',
+    '（': ' (', '）': ') ', '、': ', ', '「': '"', '」': '"', '『': '"', '』': '"',
+    '／': ' / ', '｜': ' | ', '…': '...', '○○': 'XX', '○': 'X', '【': '[', '】': '] ',
+    '＝': ' = ', '＋': '+', '－': '-', '　': ' ' };
+  var lang = 'zh';
+  try { lang = localStorage.getItem(STORAGE_KEY) === 'en' ? 'en' : 'zh'; } catch (e) {}
+  var textOrig = new WeakMap();   // text node -> {orig, applied}
+  var attrOrig = new WeakMap();   // element -> {attr: {orig, applied}}
+  var titleOrig = document.title;
+  var applying = false;
+
+  function translate(s) {
+    if (typeof s !== 'string' || !CJK.test(s)) return s;
+    var trimmed = s.trim();
+    if (Object.prototype.hasOwnProperty.call(DICT, trimmed)) {
+      return s.replace(trimmed, DICT[trimmed]);
+    }
+    var out = s;
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].length < 2) continue; // single-char entries: exact match only
+      if (out.indexOf(keys[i]) !== -1) out = out.split(keys[i]).join(DICT[keys[i]]);
+    }
+    Object.keys(PUNCT).forEach(function (p) {
+      if (out.indexOf(p) !== -1) out = out.split(p).join(PUNCT[p]);
+    });
+    return out.replace(/[ ]{2,}/g, ' ').replace(/ ([,.;:!?%)])/g, '$1').replace(/([(]) /g, '$1');
+  }
+
+  function skipNode(node) {
+    var el = node.parentElement;
+    while (el) {
+      var tag = el.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA' || tag === 'CODE' || tag === 'PRE') return true;
+      if (el.hasAttribute && el.hasAttribute('data-i18n-skip')) return true;
+      if (el.id === 'i18nToggleBtn') return true;
+      el = el.parentElement;
+    }
+    return false;
+  }
+
+  function applyTextNode(node) {
+    if (skipNode(node)) return;
+    var rec = textOrig.get(node);
+    var cur = node.nodeValue;
+    if (!rec || (cur !== rec.applied && cur !== rec.orig)) {
+      rec = { orig: cur, applied: cur };
+      textOrig.set(node, rec);
+    }
+    var next = lang === 'en' ? translate(rec.orig) : rec.orig;
+    if (node.nodeValue !== next) node.nodeValue = next;
+    rec.applied = next;
+  }
+
+  var ATTRS = ['placeholder', 'title', 'aria-label'];
+  function applyAttrs(el) {
+    if (!el.getAttribute) return;
+    if (el.id === 'i18nToggleBtn') return;
+    // Preserve implicit option values before translating visible text,
+    // so stored data keeps the original (Chinese) value in English mode.
+    if (el.tagName === 'OPTION' && !el.hasAttribute('value')) {
+      el.setAttribute('value', el.textContent);
+    }
+    var rec = attrOrig.get(el) || {};
+    ATTRS.forEach(function (a) {
+      var cur = el.getAttribute(a);
+      if (cur === null) return;
+      var r = rec[a];
+      if (!r || (cur !== r.applied && cur !== r.orig)) r = { orig: cur, applied: cur };
+      var next = lang === 'en' ? translate(r.orig) : r.orig;
+      if (cur !== next) el.setAttribute(a, next);
+      r.applied = next;
+      rec[a] = r;
+    });
+    // Button-like inputs: value is the visible label.
+    if (el.tagName === 'INPUT' && /^(button|submit|reset)$/.test(el.type || '')) {
+      var r2 = rec.__value;
+      if (!r2 || (el.value !== r2.applied && el.value !== r2.orig)) r2 = { orig: el.value, applied: el.value };
+      var n2 = lang === 'en' ? translate(r2.orig) : r2.orig;
+      if (el.value !== n2) el.value = n2;
+      r2.applied = n2;
+      rec.__value = r2;
+    }
+    attrOrig.set(el, rec);
+  }
+
+  function applyAll(root) {
+    if (!document.body) return;
+    applying = true;
+    try {
+      var scope = root && root.nodeType === 1 ? root : document.body;
+      if (scope === document.body || scope.tagName) applyAttrs(scope);
+      scope.querySelectorAll('*').forEach(applyAttrs);
+      var walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+      var nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(applyTextNode);
+      document.title = lang === 'en' ? translate(titleOrig) : titleOrig;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+    } finally { applying = false; }
+  }
+
+  function translateChart(chart) {
+    try {
+      var data = chart.config && chart.config.data;
+      if (!data) return;
+      if (!chart.$i18nOrig) {
+        chart.$i18nOrig = JSON.stringify({
+          labels: data.labels || null,
+          ds: (data.datasets || []).map(function (d) { return d.label || null; })
+        });
+      }
+      var orig = JSON.parse(chart.$i18nOrig);
+      if (orig.labels) data.labels = orig.labels.map(function (l) {
+        return lang === 'en' && typeof l === 'string' ? translate(l) : l;
+      });
+      (data.datasets || []).forEach(function (d, i) {
+        if (orig.ds[i]) d.label = lang === 'en' ? translate(orig.ds[i]) : orig.ds[i];
+      });
+      chart.update('none');
+    } catch (e) { /* chart label translation is best-effort */ }
+  }
+  function applyCharts() {
+    if (window.Chart && Chart.instances) {
+      Object.keys(Chart.instances).forEach(function (k) { translateChart(Chart.instances[k]); });
+    }
+  }
+
+  var btn = null;
+  function renderBtn() {
+    if (!btn) return;
+    btn.textContent = lang === 'en' ? '繁體中文' : 'English';
+    btn.title = lang === 'en' ? '切換為繁體中文' : 'Switch to English';
+    btn.setAttribute('aria-label', btn.title);
+  }
+  function ensureBtn() {
+    if (document.getElementById('i18nToggleBtn')) { btn = document.getElementById('i18nToggleBtn'); renderBtn(); return; }
+    if (!document.body) return;
+    btn = document.createElement('button');
+    btn.id = 'i18nToggleBtn';
+    btn.type = 'button';
+    btn.className = 'no-print';
+    btn.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:99999;' +
+      'padding:8px 16px;border-radius:999px;border:1px solid #075985;' +
+      'background:#075985;color:#fff;font-size:14px;cursor:pointer;' +
+      'box-shadow:0 2px 8px rgba(0,0,0,.25)';
+    btn.addEventListener('click', function () { setLang(lang === 'en' ? 'zh' : 'en'); });
+    document.body.appendChild(btn);
+    renderBtn();
+  }
+
+  function setLang(next) {
+    lang = next === 'en' ? 'en' : 'zh';
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    ensureBtn();
+    applyAll();
+    applyCharts();
+    renderBtn();
+    document.dispatchEvent(new CustomEvent('i18n:languagechange', { detail: { lang: lang } }));
+  }
+
+  // Translate alert/confirm messages (error/confirmation strings).
+  var origAlert = window.alert.bind(window);
+  var origConfirm = window.confirm.bind(window);
+  window.alert = function (msg) { return origAlert(lang === 'en' ? translate(String(msg)) : msg); };
+  window.confirm = function (msg) { return origConfirm(lang === 'en' ? translate(String(msg)) : msg); };
+
+  // Translate Excel export headers / sheet names when SheetJS is present.
+  if (window.XLSX && XLSX.utils && !XLSX.utils.__i18nWrapped) {
+    var origJsonToSheet = XLSX.utils.json_to_sheet;
+    XLSX.utils.json_to_sheet = function (rows, opts) {
+      if (lang === 'en' && Array.isArray(rows)) {
+        rows = rows.map(function (r) {
+          var o = {};
+          Object.keys(r).forEach(function (k) { o[translate(k)] = r[k]; });
+          return o;
+        });
+      }
+      return origJsonToSheet.call(this, rows, opts);
+    };
+    var origAppend = XLSX.utils.book_append_sheet;
+    XLSX.utils.book_append_sheet = function (wb, ws, name) {
+      return origAppend.call(this, wb, ws, lang === 'en' && name ? translate(name) : name);
+    };
+    XLSX.utils.__i18nWrapped = true;
+  }
+
+  var pending = false;
+  function schedule() {
+    if (pending || applying) return;
+    pending = true;
+    requestAnimationFrame(function () { pending = false; ensureBtn(); applyAll(); applyCharts(); });
+  }
+  function start() {
+    ensureBtn();
+    applyAll();
+    applyCharts();
+    new MutationObserver(function (muts) {
+      if (applying) return;
+      for (var i = 0; i < muts.length; i++) {
+        if (muts[i].type === 'childList' || muts[i].type === 'characterData' || muts[i].type === 'attributes') {
+          schedule(); return;
+        }
+      }
+    }).observe(document.body, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ATTRS
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+
+  window.I18N = {
+    get lang() { return lang; },
+    setLang: setLang,
+    t: function (s) { return lang === 'en' ? translate(String(s)) : s; },
+    apply: applyAll
+  };
+})();
+
+</script>
 </body>
 </html>
