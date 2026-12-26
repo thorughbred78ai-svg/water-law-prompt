@@ -1,3 +1,17 @@
+# Water Law Prompt — Draft penalty-case prompts from real patterns
+
+> **Pain point:** Drafting Water Act penalty cases from scratch is slow. This generates structured AI prompts from penalty-case patterns.
+
+[English](#english) | [繁體中文](#zh-tw)
+
+**One-line install:** `git clone https://github.com/thorughbred78ai-svg/water-law-prompt && cd water-law-prompt && cargo run --release → http://127.0.0.1:8897`
+
+**Ecosystem:** [Taiwan GIS AI](https://github.com/thorughbred78ai-svg/taiwan-gis-ai) · [Gov Data MCP](https://github.com/thorughbred78ai-svg/taiwan-gov-data-mcp) · [Showcase](https://thorughbred78ai-svg.github.io/)
+
+---
+
+<a id="zh-tw"></a>
+
 # 違反水利法裁罰案例 AI Prompt 產生器
 
 [繁體中文](#繁體中文) | [English](#english)
