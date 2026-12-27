@@ -119,7 +119,7 @@ async fn make_listener(addr: &str) -> std::io::Result<tokio::net::TcpListener> {
         std_listener.set_nonblocking(true)?;
         tokio::net::TcpListener::from_std(std_listener)
     } else {
-        tokio::net::TcpListener::bind(addr).await
+        tokio::net::TcpListener::bind(&addr).await
     }
 }
 
@@ -129,10 +129,13 @@ async fn main() {
         .route("/", get(index))
         .route("/api/health", get(health))
         .route("/api/state", get(get_state).put(put_state).delete(delete_state));
-    let addr = std::env::var("BIND_ADDR").unwrap_or_else(|_| "127.0.0.1:8897".to_string());
-    let listener = make_listener(&addr).await.expect("bind failed");
+    let addr = std::env::var("BIND_ADDR").unwrap_or_else(|_| format!("127.0.0.1:{}", std::env::var("PORT").ok().and_then(|v| v.parse::<u16>().ok()).unwrap_or(8897)));
+    let listener = match make_listener(&addr).await {
+        Ok(v) => v,
+        Err(e) => { eprintln!("error: cannot bind {addr}: {e} (address already in use or invalid; set PORT or BIND_ADDR to a free address)"); std::process::exit(1); }
+    };
     println!("water-law-prompt listening on http://{addr}");
     spawn_idle_exit();
     let app = app.layer(axum::middleware::from_fn(track_activity));
-    axum::serve(listener, app).await.expect("server failed");
+    if let Err(e) = axum::serve(listener, app).await { eprintln!("error: server failed: {e}"); std::process::exit(1); }
 }
