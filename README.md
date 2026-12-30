@@ -217,3 +217,10 @@ before any write/delete operation.
 - 台灣水資源開放系列入口 / Taiwan Water Open Series portal: https://github.com/thorughbred78ai-svg/taiwan-water-open-series
 - 全部公開專案 / All public projects: https://github.com/thorughbred78ai-svg?tab=repositories
 - 創作者 / Creator: HHHuang（MIT License）
+
+---
+
+## Offline behaviour / 離線行為
+
+- 繁體中文：提示詞組裝與本機儲存不需網路；頁面上的外部 AI 服務連結（如 ChatGPT）需連網才能開啟，斷網時僅該連結不可用。
+- English: Prompt assembly and local storage need no network; external AI-service links on the page (e.g. ChatGPT) require connectivity, and only those links are unavailable offline.
