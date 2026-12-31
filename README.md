@@ -1,4 +1,4 @@
-# Water Law Prompt — Draft penalty-case prompts from real patterns
+# Taiwan Water Law Prompt — Draft penalty-case prompts from real patterns
 
 > **Pain point:** Drafting Water Act penalty cases from scratch is slow. This generates structured AI prompts from penalty-case patterns.
 
