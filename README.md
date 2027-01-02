@@ -1,5 +1,8 @@
 # Taiwan Water Law Prompt — Draft penalty-case prompts from real patterns
 
+> **Maintenance status: frozen / 維護狀態：凍結。** No new features; security/dependency fixes only. For active development see [taiwan-ai-knowledge-base](https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base) (Taiwan AI knowledge base). 本專案已凍結新功能，僅修安全與依賴問題；現役開發請見 [taiwan-ai-knowledge-base](https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base)。
+
+
 > **Pain point:** Drafting Water Act penalty cases from scratch is slow. This generates structured AI prompts from penalty-case patterns.
 
 [English](#english) | [繁體中文](#zh-tw)
